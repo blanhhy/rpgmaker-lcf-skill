@@ -1,0 +1,2770 @@
+[
+ {
+  "fn": "CallCommonEvent",
+  "code": 1005,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter_battle.cpp:267",
+  "stmts": [
+   "int evt_id = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ForceFlee",
+  "code": 1006,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_battle.cpp:285",
+  "stmts": [
+   "bool check = com.parameters[2] == 0;",
+   "switch (com.parameters[0]) {",
+   "auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[1]);",
+   "Output::Warning(\"ForceFlee: Invalid enemy ID {}\", com.parameters[1]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EnableCombo",
+  "code": 1007,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_battle.cpp:333",
+  "stmts": [
+   "int actor_id = com.parameters[0];",
+   "int command_id = com.parameters[1];",
+   "int multiple = com.parameters[2];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeClass",
+  "code": 1008,
+  "min": 7,
+  "max": 6,
+  "where": "game_interpreter.cpp:4147",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeClass(lcf::rpg::EventCommand const& com) { // code 1008 if (!Player::IsRPG2k3Commands()) {",
+   "int class_id = com.parameters[2]; // 0: No class, 1+: Specific class bool level1 = com.parameters[3] > 0;",
+   "int skill_mode = com.parameters[4]; // no change, replace, add int param_mode = com.parameters[5]; // no change, halve, level 1, current level bool show_msg = com.parameters[6] > 0;",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeBattleCommands",
+  "code": 1009,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:4192",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeBattleCommands(lcf::rpg::EventCommand const& com) { // code 1009 if (!Player::IsRPG2k3Commands()) {",
+   "int cmd_id = com.parameters[2];",
+   "bool add = com.parameters[3] != 0;",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgTriggerEventAt",
+  "code": 2002,
+  "min": 4,
+  "max": 4,
+  "where": "game_interpreter_map.cpp:876",
+  "stmts": [
+   "int x = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int y = ValueOrVariable(com.parameters[2], com.parameters[3]);",
+   "// backwards compatible with old (shorter) command",
+   "int flags = com.parameters[4];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgPathfinder",
+  "code": 2003,
+  "min": 13,
+  "max": 12,
+  "where": "game_interpreter_map.cpp:897",
+  "stmts": [
+   "int event_id = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "args.dest_x = ValueOrVariable(com.parameters[2], com.parameters[3]);",
+   "args.dest_y = ValueOrVariable(com.parameters[4], com.parameters[5]);",
+   "args.search_max = ValueOrVariable(com.parameters[6], com.parameters[7]);",
+   "args.steps_max = ValueOrVariable(com.parameters[8], com.parameters[9]);",
+   "int flags = com.parameters[10];",
+   "int ni; // ni = next_index;",
+   "if (com.parameters[11] == 0) {",
+   "// Part of the command",
+   "int num_events_ids = com.parameters[12];",
+   "// Read from variables",
+   "int var = ValueOrVariable(com.parameters[11], com.parameters[12]);",
+   "args.frequency = ValueOrVariable(com.parameters[ni], com.parameters[ni + 1]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgWaitForSingleMovement",
+  "code": 2051,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter_map.cpp:975",
+  "stmts": [
+   "auto& event_id = _state.easyrpg_parameters[0];",
+   "auto& failure_limit = _state.easyrpg_parameters[1];",
+   "auto& output_var = _state.easyrpg_parameters[2];",
+   "event_id = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "failure_limit = ValueOrVariable(com.parameters[2], com.parameters[3]);",
+   "output_var = ValueOrVariable(com.parameters[4], com.parameters[5]);",
+   "// Move route inexistant or ended: Report success (1)",
+   "// !finished",
+   "// Below threshold: Yield",
+   "// Cancel move route and report abort (0)"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgSetInterpreterFlag",
+  "code": 2053,
+  "min": 2,
+  "max": 2,
+  "where": "game_interpreter.cpp:5918",
+  "stmts": [
+   "int flag_value = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "flag_id = com.parameters[2];",
+   "// Clear any inactive flags that might be left over from a previous InterpreterFlag command"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgProcessJson",
+  "code": 2055,
+  "min": 8,
+  "max": 10,
+  "where": "game_interpreter.cpp:6023",
+  "stmts": [
+   "#else // Helper lambda for getting values from variables",
+   "case 0: // Switch return std::to_string(Main_Data::game_switches->Get(var_id));",
+   "case 1: // Variable return std::to_string(Main_Data::game_variables->Get(var_id));",
+   "case 2: // String return ToString(Main_Data::game_strings->Get(var_id));",
+   "// Helper lambda for setting values to variables",
+   "case 0: // Switch Main_Data::game_switches->Set(var_id, atoi(value.c_str()) != 0);",
+   "case 1: // Variable Main_Data::game_variables->Set(var_id, atoi(value.c_str()));",
+   "case 2: // String Main_Data::game_strings->Asg(var_id, value);",
+   "int operation = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "std::string json_path = Main_Data::game_strings->GetWithModeAndPos(com.string, com.parameters[8], com.parameters[9], pos, *Main_Data::game_variables);",
+   "if (com.parameters[2] == 0) {",
+   "std::string json_str = Main_Data::game_strings->GetWithModeAndPos(com.string, com.parameters[2], com.parameters[3], pos, *Main_Data::game_variables);",
+   "source_var_id = ValueOrVariable(com.parameters[2] - 1, com.parameters[3]);",
+   "int target_var_type = ValueOrVariable(com.parameters[4], com.parameters[5]);",
+   "int target_var_id = ValueOrVariable(com.parameters[6], com.parameters[7]);",
+   "int flags = com.parameters[10];",
+   "if ((flags & 1) == 1) { // parse command codes json_path = Game_Strings::Extract(json_path, false);",
+   "} else if ((flags & 2) == 2) { // parse command codes, numbers as hex json_path = Game_Strings::Extract(json_path, true);",
+   "case 0: { // Get operation: Extract a value from JSON data result = Json_Helper::GetValue(*json_data, json_path);",
+   "case 1: { // Set operation: Update JSON data with a new value if (json_data_imm) {",
+   "case 2: { // GetLength operation size_t length = Json_Helper::GetLength(*json_data, json_path);",
+   "// For switches, true if length > 0",
+   "case 3: { // GetKeys operation bool create_keys_obj = (flags & 8) == 8;",
+   "case 4: { // GetType operation std::string type = Json_Helper::GetType(*json_data, json_path);",
+   "// For switches, true if it exists and not null",
+   "// For variables, numeric code for type",
+   "case 5: { // Remove operation: Remove value from JSON data if (json_data_imm) {",
+   "case 6: { // Push operation: Add value to end of array if (json_data_imm) {",
+   "case 7: { // Pop operation: Remove and return last element of array auto [json_obj, element] = Json_Helper::PopValue(*json_data, json_path);",
+   "// Set popped value to target variable",
+   "// Update source with modified JSON after pop",
+   "case 8: { // Contains operation: Check if path exists bool exists = Json_Helper::Contains(*json_data, json_path);",
+   "if (target_var_type == 2 && pretty_print == 1) { // Only works with strings std::string target_str = ToString(Main_Data::game_strings->Get(target_var_id));",
+   "#endif // !HAVE_NLOHMANN_JSON }"
+  ],
+  "string": [
+   "std::string json_path = Main_Data::game_strings->GetWithModeAndPos(com.string, com.parameters[8], com.parameters[9], pos, *Main_Data::game_variables);",
+   "std::string json_str = Main_Data::game_strings->GetWithModeAndPos(com.string, com.parameters[2], com.parameters[3], pos, *Main_Data::game_variables);"
+  ]
+ },
+ {
+  "fn": "EasyRpgCloneMapEvent",
+  "code": 2056,
+  "min": 10,
+  "max": 9,
+  "where": "game_interpreter.cpp:6252",
+  "stmts": [
+   "int src_map = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int src_event = ValueOrVariable(com.parameters[2], com.parameters[3]);",
+   "int target_x = ValueOrVariable(com.parameters[4], com.parameters[5]);",
+   "int target_y = ValueOrVariable(com.parameters[6], com.parameters[7]);",
+   "int target_event = ValueOrVariable(com.parameters[8], com.parameters[9]);",
+   "// Download the map and try again"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EasyRpgDestroyMapEvent",
+  "code": 2057,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:6287",
+  "stmts": [
+   "int target_event = ValueOrVariable(com.parameters[0], com.parameters[1]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacGetSaveInfo",
+  "code": 3001,
+  "min": 12,
+  "max": 7,
+  "where": "game_interpreter.cpp:4476",
+  "stmts": [
+   "int save_number = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "// Error case, set later on success",
+   "Main_Data::game_variables->Set(com.parameters[2], 0);",
+   "Main_Data::game_variables->Set(com.parameters[3], 0);",
+   "Main_Data::game_variables->Set(com.parameters[4], 0);",
+   "Main_Data::game_variables->Set(com.parameters[5], 0);",
+   "// Maniac Patch writes this for whatever reason",
+   "Main_Data::game_variables->Set(com.parameters[2], 8991230);",
+   "Main_Data::game_variables->Set(com.parameters[2], atoi(Utils::FormatDate(tm, Utils::DateFormat_YYMMDD).c_str()));",
+   "Main_Data::game_variables->Set(com.parameters[3], atoi(Utils::FormatDate(tm, Utils::DateFormat_HHMMSS).c_str()));",
+   "Main_Data::game_variables->Set(com.parameters[4], save->title.hero_level);",
+   "Main_Data::game_variables->Set(com.parameters[5], save->title.hero_hp);",
+   "int pic_id = ValueOrVariable(com.parameters[7], com.parameters[param]);",
+   "// An existing picture is overwritten",
+   "// Default data is used with the exceptions listed below",
+   "params.top_trans = 100; // Full transparent by default params.map_layer = 7;",
+   "// Spritesheet configured to match the FaceSet layout"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacSave",
+  "code": 3002,
+  "min": 3,
+  "max": 3,
+  "where": "game_interpreter.cpp:4556",
+  "stmts": [
+   "int slot = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int out_var = com.parameters[2] != 0 ? com.parameters[3] : -1;",
+   "// Maniac Patch saves directly and game data could be in an undefined state",
+   "// We yield first to the Update loop and then do a save."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacLoad",
+  "code": 3003,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:4576",
+  "stmts": [
+   "int slot = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "// Not implemented (kinda useless feature):",
+   "// When com.parameters[2] is 1 the check whether the file exists is skipped",
+   "// When skipped and missing RPG_RT will crash",
+   "// FIXME: In Maniac the load causes a blackscreen followed by a fade-in that can be cancelled by a transition event",
+   "// This is not implemented yet, the loading is instant without fading"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacEndLoadProcess",
+  "code": 3004,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:4607",
+  "stmts": [
+   "// no-op"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacGetMousePosition",
+  "code": 3005,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:4612",
+  "stmts": [
+   "// This command is polled, prevent excessive spam",
+   "Main_Data::game_variables->Set(com.parameters[0], mouse_pos.x);",
+   "Main_Data::game_variables->Set(com.parameters[1], mouse_pos.y);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacSetMousePosition",
+  "code": 3006,
+  "min": 3,
+  "max": -1,
+  "where": "game_interpreter.cpp:4637",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ManiacShowStringPicture",
+  "code": 3007,
+  "min": 23,
+  "max": 23,
+  "where": "game_interpreter.cpp:4646",
+  "stmts": [
+   "int pic_id = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[1]);",
+   "params.position_x = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[2]);",
+   "params.position_y = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[3]);",
+   "params.magnify_width = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[4]);",
+   "params.top_trans = ValueOrVariableBitfield(com.parameters[0], 3, com.parameters[5]);",
+   "params.red = com.parameters[6];",
+   "params.green = com.parameters[7];",
+   "params.blue = com.parameters[8];",
+   "params.saturation = com.parameters[9];",
+   "params.effect_mode = com.parameters[10];",
+   "params.effect_power = com.parameters[11];",
+   "params.map_layer = com.parameters[15];",
+   "params.battle_layer = com.parameters[16];",
+   "params.flags = com.parameters[17];",
+   "if (com.parameters.size() > 23 && com.parameters[0] >= 0x10000000 && params.effect_mode == 0) {",
+   "// The >= 0x10000000 check is needed because this bit is set when independent width/height scaling is used",
+   "// When using special effects on Maniacs, Height is set to Width",
+   "params.magnify_height = ValueOrVariableBitfield((com.parameters[0] >> 1), 7, com.parameters[23]);",
+   "int flags = com.parameters[12];",
+   "params.origin = (com.parameters[0] & (0xF << 24)) >> 24;",
+   "flags = com.parameters[13];",
+   "int divisor = ValueOrVariableBitfield(flags, 7, com.parameters[21]);",
+   "// Shifting values around to match System::Stretch enum",
+   "params.width = ValueOrVariableBitfield(com.parameters[0], 4, com.parameters[18]);",
+   "params.height = ValueOrVariableBitfield(com.parameters[0], 4, com.parameters[19]);",
+   "flags = com.parameters[14];",
+   "text.font_size = ValueOrVariableBitfield(com.parameters[0], 5, com.parameters[20]);",
+   "// maniacs stores string parsing modes in the delimiters",
+   "// x01 -> literal string",
+   "// x02 -> direct reference",
+   "// x03 -> indirect reference",
+   "// for the displayed string, the id argument is in com.parameters[22]",
+   "// here we are capturing all the delimiters, but currently only need to support reading the first one",
+   "text.text = ToString(Main_Data::game_strings->GetWithMode( components[1], delims[0] - 1, com.parameters[22], *Main_Data::game_variables"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacGetPictureInfo",
+  "code": 3008,
+  "min": 8,
+  "max": 8,
+  "where": "game_interpreter.cpp:4809",
+  "stmts": [
+   "int pic_id = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[3]);",
+   "int info_type = com.parameters[1];",
+   "// In case of missing image the non-pixel functions set the",
+   "// output variables to 0",
+   "Main_Data::game_variables->Set(com.parameters[4], 0);",
+   "Main_Data::game_variables->Set(com.parameters[5], 0);",
+   "Main_Data::game_variables->Set(com.parameters[6], 0);",
+   "Main_Data::game_variables->Set(com.parameters[7], 0);",
+   "Game_Map::SetNeedRefreshForVarChange(com.parameters[i]);",
+   "// Cannot do anything useful here without the dimensions",
+   "// Type 3: Pixel Data Extraction",
+   "// Determine Spritesheet frame",
+   "// Packing: x pos, y pos, width, height, var_id",
+   "int pic_x = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[4]);",
+   "int pic_y = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[5]);",
+   "int pic_w = ValueOrVariableBitfield(com.parameters[0], 3, com.parameters[6]);",
+   "int pic_h = ValueOrVariableBitfield(com.parameters[0], 4, com.parameters[7]);",
+   "int dst_var_id = ValueOrVariableBitfield(com.parameters[0], 5, com.parameters[8]);",
+   "bool apply_effects = (com.parameters[2] & 1) != 0;",
+   "// Bit 0: Ignore Alpha (return 0x00RRGGBB instead of 0xFFRRGGBB)",
+   "bool ignore_alpha = (com.parameters[2] & 2) != 0;",
+   "// .dynamic: Reflect color tone, flash, and other effects",
+   "// Logic for Info Types 0, 1, 2",
+   "switch (com.parameters[2]) {",
+   "case 0: // X/Y is center",
+   "case 1: // X/Y is top-left corner",
+   "// Left, Top, Right, Bottom",
+   "default: Output::Warning(\"ManiacGetPictureInfo: Unknown origin {}\", com.parameters[2]);",
+   "Main_Data::game_variables->Set(com.parameters[4], x);",
+   "Main_Data::game_variables->Set(com.parameters[5], y);",
+   "Main_Data::game_variables->Set(com.parameters[6], width);",
+   "Main_Data::game_variables->Set(com.parameters[7], height);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacControlBattle",
+  "code": 3009,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter_battle.cpp:706",
+  "stmts": [
+   "ManiacBattleHookType control_type_flags = static_cast<ManiacBattleHookType>(com.parameters[0]);",
+   "int common_event_identifier = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "int value_reference_identifier = com.parameters[3];",
+   "// Sets the maniacs battle event hook to:",
+   "// the common event id and the variable id the developer would like to use."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacControlAtbGauge",
+  "code": 3010,
+  "min": 7,
+  "max": 6,
+  "where": "game_interpreter_battle.cpp:723",
+  "stmts": [
+   "int target_flags = com.parameters[0];",
+   "int target_reference_flags = com.parameters[1];",
+   "int target_reference_identifier = com.parameters[2];",
+   "int operation_flags = com.parameters[3];",
+   "int operand_flags = com.parameters[4];",
+   "int value_reference_flags = com.parameters[5];",
+   "int value_reference_identifier = com.parameters[6];",
+   "case 0: // value",
+   "case 1: // percentage",
+   "case 0: // set",
+   "case 1: // add",
+   "case 2: // sub",
+   "case 0: // actor",
+   "case 1: // party member",
+   "case 2: // entire party",
+   "case 3: // troop member",
+   "case 4: // entire troop"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacChangeBattleCommandEx",
+  "code": 3011,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter_battle.cpp:810",
+  "stmts": [
+   "// 1 row removed",
+   "bool actor_command_flags = com.parameters[0];",
+   "// 10000 lose added",
+   "// 01000 win added",
+   "// 00100 escape removed",
+   "// 00010 auto removed",
+   "// 00001 fight removed",
+   "int party_command_flags = com.parameters[1];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacGetBattleInfo",
+  "code": 3012,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter_battle.cpp:846",
+  "stmts": [
+   "int target_flags = com.parameters[0];",
+   "int target_reference_flags = com.parameters[2];",
+   "int target_reference_identifier = com.parameters[3];",
+   "int information_flags = com.parameters[1];",
+   "int information_identifier = com.parameters[4];",
+   "case 0: // parameter buffs: attack, defense, mind, agility",
+   "// states: size, [...state_id]",
+   "// The states list is only as large as the highest inflicted state",
+   "// Resize it to the number of available states",
+   "// elements: size, [...element_id]",
+   "case 3: // others: x, y, can move, defending, charging, appeared",
+   "case 0: // list of members",
+   "case 1: // list of members alive",
+   "case 2: // list of members who can move",
+   "case 0: // actor",
+   "// Starts with 1 because it uses the Actor ID, not the index",
+   "case 1: // party member",
+   "// entire party",
+   "case 3: // troop member (enemy)",
+   "// entire troop (enemy)"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacControlVarArray",
+  "code": 3013,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:4959",
+  "stmts": [
+   "int op = com.parameters[0];",
+   "int mode = com.parameters[1];",
+   "int target_a = ValueOrVariableBitfield(mode, 0, com.parameters[2]);",
+   "int length = ValueOrVariableBitfield(mode, 1, com.parameters[3]);",
+   "int target_b = ValueOrVariableBitfield(mode, 2, com.parameters[4]);",
+   "// Copy, assigns left to right, the others apply right to left",
+   "case 1: // Swap",
+   "case 2: // Sort asc",
+   "case 3: // Sort desc",
+   "case 4: // Shuffle",
+   "case 5: // Enumerate (target_b is a single value here, not an array)",
+   "case 6: // Add",
+   "case 7: // Sub",
+   "case 8: // Mul",
+   "case 9: // Div",
+   "case 10: // Mod",
+   "case 11: // OR",
+   "case 12: // AND",
+   "case 13: // XOR",
+   "case 14: // Shift left",
+   "case 15: // Shift right"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacKeyInputProcEx",
+  "code": 3014,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:5052",
+  "stmts": [
+   "// Fallthrough: Variables are still set to 0",
+   "#endif int operation = com.parameters[0];",
+   "int start_var_id = com.parameters[1];",
+   "// The difference between 0 and 1 is whether the Joypad is checked",
+   "// We do not implement the Joypad code so both behave the same",
+   "int key_id = ValueOrVariable(com.parameters[2], com.parameters[3]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacRewriteMap",
+  "code": 3015,
+  "min": 9,
+  "max": 8,
+  "where": "game_interpreter.cpp:5090",
+  "stmts": [
+   "int mode = com.parameters[0];",
+   "bool is_replace_range = com.parameters[1] != 0;",
+   "bool is_upper_layer = com.parameters[2] != 0;",
+   "int tile_index = ValueOrVariableBitfield(mode, 0, com.parameters[3]);",
+   "int x_start = ValueOrVariableBitfield(mode, 1, com.parameters[4]);",
+   "int y_start = ValueOrVariableBitfield(mode, 2, com.parameters[5]);",
+   "int width = ValueOrVariableBitfield(mode, 3, com.parameters[6]);",
+   "int height = ValueOrVariableBitfield(mode, 4, com.parameters[7]);",
+   "bool disable_autotile = com.parameters[8] != 0;",
+   "// Calculate offset based on row-major order"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacControlGlobalSave",
+  "code": 3016,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:5131",
+  "stmts": [
+   "int operation = com.parameters[0];",
+   "// Open: Fill Global Save with data from Save.lgs",
+   "// Does nothing when already opened",
+   "// Close",
+   "// Marks the file as closed and does nothing",
+   "// 2: Save (write to file)",
+   "// 3: Save and Close",
+   "// Reload the file when it was already closed",
+   "int type = com.parameters[2];",
+   "int game_state_idx = ValueOrVariableBitfield(com.parameters[1], 0, com.parameters[3]);",
+   "int global_save_idx = ValueOrVariableBitfield(com.parameters[1], 1, com.parameters[4]);",
+   "int length = ValueOrVariableBitfield(com.parameters[1], 2, com.parameters[5]);",
+   "// Copy from global save to game state",
+   "// Copy from game state to global save"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacChangePictureId",
+  "code": 3017,
+  "min": 6,
+  "max": -1,
+  "where": "game_interpreter.cpp:5189",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ManiacSetGameOption",
+  "code": 3018,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:5198",
+  "stmts": [
+   "const auto option_type = com.parameters[1];",
+   "case 0: { // .runWhenInactive or .pauseWhenInactive const bool run_when_inactive = (ValueOrVariable(com.parameters[0], com.parameters[2]) != 0);",
+   "case 1: { // FatalMix: .fatal fps, testPlayMode, fastForwardText int fps = ValueOrVariable(com.parameters[0], com.parameters[2]); // Game Speed const int test_play_mode = com.parameters[3] & 3; // 0: Keep, 1: Off, 2: On const bool enable_fast_forward_text = (com.parameters[3] & 16) != 0;",
+   "// Implementation difference: We reset the frame rate when the game ends",
+   "// Implementation difference: We always enable this while in TestPlay mode",
+   "// This option only configures the behaviour outside of TestPlay",
+   "case 2: { // .picLimit limit // Change Picture Limit (noop, we support arbitrary amount of pictures)",
+   "const int pic_limit = ValueOrVariable(com.parameters[0], com.parameters[2]);",
+   "case 3: { // .fullFrame, .oneFifth, .oneThird, .oneHalf // Frame Skip",
+   "const int skip_mode = com.parameters[2];",
+   "break; // 1/5 case 2: percentage = 33;",
+   "break; // 1/3 case 3: percentage = 50;",
+   "break; // 1/2 }",
+   "case 4: { // .mouse.disableMsgProcession value // Left Mouse button can continue messages",
+   "const bool enable_mouse_for_messages = (ValueOrVariable(com.parameters[0], com.parameters[2]) == 0);",
+   "case 5: { // .btlOrigin position // Battle UI position",
+   "// 0: center, 1: topLeft, 2: bottomLeft, 3: topRight, 4: bottomRight,",
+   "// 5: top, 6: bottom, 7: left, 8: right",
+   "const int battle_origin = com.parameters[2];",
+   "// TODO: This sets the rendering location for the battle scene",
+   "// Needs modifying all the drawing code in the battle system",
+   "case 6: { // .animLimit limit // Battle Animation Limit",
+   "case 7: { // .winFaceSize width, height const int width = ValueOrVariable(com.parameters[0], com.parameters[2]);",
+   "const int height = ValueOrVariable(com.parameters[0], com.parameters[3]);",
+   "// TODO: Values must be used in OnFaceReady. Maniacs appears to not hardcode 4 faces per line so this needs",
+   "// further testing"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacCallCommand",
+  "code": 3019,
+  "min": 6,
+  "max": -1,
+  "where": "game_interpreter.cpp:5888",
+  "stmts": [
+   "case Cmd::JumpToLabel: case Cmd::Label: case Cmd::Loop: case Cmd::BreakLoop: case Cmd::EndLoop: case Cmd::EndEventProcessing: case Cmd::EraseEvent: // Everything that is flow control must (unfortunately) run inside",
+   "// current frame",
+   "// In all other cases our implementation is incompatible to Maniacs",
+   "// and pushes a new frame containing the command instead of invoking",
+   "// it directly. Is safer to do.",
+   "new_cmd.indent = 0; // reset the indent Push<ExecutionType::Eval, EventType::None>({ new_cmd }, GetCurrentEventId(), 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacControlStrings",
+  "code": 3020,
+  "min": 8,
+  "max": 7,
+  "where": "game_interpreter.cpp:5301",
+  "stmts": [
+   "//*parameter 0 - Modifier of the operation members",
+   "// -bits 0..3:",
+   "// Refers to the String mode: t[x], t[x..y], t[v[x]], t[v[x]..v[y]]",
+   "// -bits 4..7:",
+   "// Refers to the first argument, which can change depending on the type of operation: x, v[x], v[v[x]] | string, t[x], t[v[x]]",
+   "// -bits 8..11:",
+   "// Refers to the second argument, which can change depending on the type of operation: x, v[x], v[v[x]] | string, t[x], t[v[x]]",
+   "// -bits 12..15:",
+   "// Refers to the third argument, which can change depending on the type of operation: x, v[x], v[v[x]] | string, t[x], t[v[x]]",
+   "// -bits 16..19:",
+   "// Refers to the fourth argument, which can change depending on the type of operation: x, v[x], v[v[x]] | string, t[x], t[v[x]] (edge case for exMatch)",
+   "//",
+   "//*parameter 1 - String index 0",
+   "//*parameter 2 - String index 1 (optional for ranges)",
+   "//*parameter 3 - general flags",
+   "// -byte0:",
+   "// Refers to the type of operation: asg, cat, toNum...",
+   "// -byte1:",
+   "// It is a flag that indicates sub-operation: actor[x].name, .actor[x].desc, ins, rep, subs, join... Used only in asg and cat operations",
+   "// -byte2:",
+   "// Flags, such as: extract, hex... There is also an edge case where the last argument of exRep is here",
+   "//*parameters 4..n - arguments",
+   "bool is_range = com.parameters[0] & 1;",
+   "int op = (com.parameters[3] >> 0) & 255;",
+   "int fn = (com.parameters[3] >> 8) & 255;",
+   "int flags = (com.parameters[3] >> 16) & 255;",
+   "com.parameters[4], com.parameters[5], com.parameters[6], 0 };",
+   "args[3] = com.parameters[7]; //The exMatch command is a edge case that uses 4 arguments }",
+   "(com.parameters[0] >> 4) & 15, (com.parameters[0] >> 8) & 15, (com.parameters[0] >> 12) & 15, (com.parameters[0] >> 16) & 15 };",
+   "case 0: //asg <fn(string text)> case 1: //cat <fn(string text)> switch (fn) {",
+   "case 0: //String <fn(string text, int min_size)> result = ToString(Main_Data::game_strings->GetWithMode(str_param, modes[0], args[0], *Main_Data::game_variables));",
+   "// min_size",
+   "case 1: //Number <fn(int number, int min_size)> args[0] = ValueOrVariable(modes[0], args[0]);",
+   "case 2: //Switch <fn(int number, int min_size)> {",
+   "case 3: //Database Names <fn(int database_id, int entity_id, bool dynamic)> args[1] = ValueOrVariable(modes[1], args[1]);",
+   "case 4: //Database Descriptions <fn(int id, bool dynamic)> args[1] = ValueOrVariable(modes[1], args[1]);",
+   "case 6: //Concatenate (cat) <fn(int id_or_length_a, int id_or_length_b, int id_or_length_c)> {",
+   "case 7: //Insert (ins) <fn(string base, int index, string insert)> {",
+   "case 8: //Replace (rep) <fn(string base, string search, string replacement)> {",
+   "case 9: //Substring (subs) <fn(string base, int index, int size)> args[1] = ValueOrVariable(modes[1], args[1]);",
+   "case 10: //Join (join) <fn(string delimiter, int id, int size)> {",
+   "// args[1] & mode[1] relates to starting ID for strings to join",
+   "// mode 0 = id literal, 1 = direct var, 2 = var literal, 3 = direct var",
+   "case 12: //File (file) <fn(string filename, int encode)> {",
+   "// maniacs does not like a file extension",
+   "// args[1] is the encoding... 0 for ansi, 1 for utf8",
+   "// Wait for text file download and repeat",
+   "case 13: //Remove (rem) <fn(string base, int index, int size)> args[1] = ValueOrVariable(modes[1], args[1]);",
+   "case 14: //Replace Ex (exRep) <fn(string base, string search, string replacement, bool first)>, edge case: the arg \"first\" is at ((flags >> 19) & 1). Wtf BingShan {",
+   "case 2: //toNum <fn(int var_id)> takes hex case 3: //getLen <fn(int var_id)> if (is_range) Main_Data::game_strings->RangeOp(str_params, string_id_1, result, op, args, *Main_Data::game_variables);",
+   "case 4: //inStr <fn(string text, int var_id, int begin)> FIXME: takes hex? {",
+   "args[1] = ValueOrVariable(modes[1], args[1]); // not sure this is necessary but better safe args[2] = ValueOrVariable(modes[2], args[2]);",
+   "case 5: //split <fn(string text, int str_id, int var_id)> takes hex {",
+   "case 7: //toFile <fn(string filename, int encode)> takes hex {",
+   "case 8: //popLine <fn(int output_str_id)> takes hex // a range parameter with popLine doesn't affect multiple strings;",
+   "// it instead alters the behavior.",
+   "// given a range t[a..b], it will pop the first (b-a)+1 lines,",
+   "// and store the last popped line into the output string.",
+   "case 9: //exInStr <fn(string text, int var_id, int begin)> case 10: //exMatch <fn(string text, int var_id, int begin, int str_id)>, edge case: the only command that generates 8 parameters instead of 7 {",
+   "// takes hex",
+   "args[1] = ValueOrVariable(modes[1], args[1]); // output var args[2] = ValueOrVariable(modes[2], args[2]); // beginning pos if (is_range) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacGetGameInfo",
+  "code": 3021,
+  "min": 8,
+  "max": 7,
+  "where": "game_interpreter.cpp:4259",
+  "stmts": [
+   "int var = com.parameters[2];",
+   "switch (com.parameters[1]) {",
+   "case 0: // Get map size Main_Data::game_variables->Set(var, Game_Map::GetTilesX());",
+   "case 1: { // Get tile info var = com.parameters[7];",
+   "int32_t tile_layer = com.parameters[2]; // 0: Lower || 1: Upper Rect tile_coords;",
+   "tile_coords.x = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[3]);",
+   "tile_coords.y = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[4]);",
+   "tile_coords.width = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[5]);",
+   "tile_coords.height = ValueOrVariableBitfield(com.parameters[0], 3, com.parameters[6]);",
+   "case 2: // Get window size Main_Data::game_variables->Set(var, Player::screen_width);",
+   "case 3: // Get pixel info {",
+   "// [0] Packing: x pos, y pos, width, height",
+   "int pic_x = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[3]);",
+   "int pic_y = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[4]);",
+   "int pic_w = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[5]);",
+   "int pic_h = ValueOrVariableBitfield(com.parameters[0], 3, com.parameters[6]);",
+   "int dst_var_id = com.parameters[7];",
+   "// Bit 0: Ignore Alpha (return 0x00RRGGBB instead of 0xFFRRGGBB)",
+   "bool ignore_alpha = (com.parameters[2] & 1) != 0;",
+   "// Creates a snapshot of the current frame",
+   "case 4: // Get command interpreter state {",
+   "// Parameter \"Nest\" in the English version of Maniacs",
+   "// This value specifies how far you'd want to go back the stack",
+   "int peek = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[4]);",
+   "//First set everything to '0'",
+   "// Note: It looks like for Battles, Maniacs doesn't give out any detailed interpreter",
+   "// information via this command (only the current command line: frame->current_command)",
+   "// The others are implemented here nonetheless for consistency.",
+   "// (This is true for both the normal \"Troop\" events & the new \"Battle Start\"/\"Battle Parallel\" execution types)",
+   "case 5: // Get tileset ID Main_Data::game_variables->Set(var, Game_Map::GetChipset());",
+   "case 6: // Get actor/message face graphic if (com.parameters[4] == 1) {",
+   "// Message",
+   "Main_Data::game_variables->Set(com.parameters[3], Main_Data::game_system->GetMessageFaceIndex());",
+   "// Actor",
+   "event_id = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[5]);",
+   "if (com.parameters[6] == 1) {",
+   "// Dynamic",
+   "Main_Data::game_variables->Set(com.parameters[3], actor->GetFaceIndex());",
+   "// Original",
+   "Main_Data::game_variables->Set(com.parameters[3], actor->GetOriginalFaceIndex());",
+   "case 7: { // Get actor/event body graphic event_id = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[5]);",
+   "if (com.parameters[4] == 1) {",
+   "// Get event graphic",
+   "// Bug: .static 10001 gives current sprite of Player. .dynamic 10001 gives out nothing.",
+   "// Bug: Cannot get .static 10005 sprite of self. .dynamic 10005 works however",
+   "// Return nothing as per Maniac Patch",
+   "Main_Data::game_variables->Set(com.parameters[3], 0);",
+   "Main_Data::game_variables->Set(com.parameters[3], character->GetSpriteIndex());",
+   "// Static",
+   "case Game_Character::CharPlayer: // Return dynamic player sprite",
+   "Main_Data::game_variables->Set(com.parameters[3], lcf::Data::system.boat_index);",
+   "Main_Data::game_variables->Set(com.parameters[3], lcf::Data::system.ship_index);",
+   "Main_Data::game_variables->Set(com.parameters[3], lcf::Data::system.airship_index);",
+   "// return nothing",
+   "Main_Data::game_variables->Set(com.parameters[3], page->character_index);",
+   "// Get actor graphic",
+   "Main_Data::game_variables->Set(com.parameters[3], actor->GetSpriteIndex());",
+   "// Default one",
+   "Main_Data::game_variables->Set(com.parameters[3], actor->GetOriginalSpriteIndex());",
+   "case 8: // Screen position",
+   "case 9: // Screen shake",
+   "// Current BGM",
+   "Main_Data::game_variables->Set(com.parameters[3], bgm.fadein);",
+   "Main_Data::game_variables->Set(com.parameters[3] + 1, bgm.volume);",
+   "Main_Data::game_variables->Set(com.parameters[3] + 2, bgm.tempo);",
+   "Main_Data::game_variables->Set(com.parameters[3] + 3, bgm.balance);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacEditPicture",
+  "code": 3025,
+  "min": 8,
+  "max": 7,
+  "where": "game_interpreter.cpp:5595",
+  "stmts": [
+   "int pic_id = ValueOrVariableBitfield(com.parameters[0], 0, com.parameters[1]);",
+   "// If this is a Window (String Picture), the visual content is generated by the Window class.",
+   "// We force a refresh/draw cycle here to ensure we read the actual text/window graphics.",
+   "// no-op",
+   "// Must be copied to avoid modifiying the original picture",
+   "writable_bitmap->SetId(fmt::format(\"Canvas://{}\", bitmap->GetId()));",
+   "// Packing: x pos, y pos, width, height, var_id",
+   "int pic_x = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[2]);",
+   "int pic_y = ValueOrVariableBitfield(com.parameters[0], 2, com.parameters[3]);",
+   "int pic_w = ValueOrVariableBitfield(com.parameters[0], 3, com.parameters[4]);",
+   "int pic_h = ValueOrVariableBitfield(com.parameters[0], 4, com.parameters[5]);",
+   "int start_var_id = ValueOrVariableBitfield(com.parameters[0], 5, com.parameters[6]);",
+   "int flags = com.parameters[7];",
+   "// When no flag is set the area is cleared and a OP_OVER blit occurs",
+   "bool flag_opaq = (flags & 1) != 0; // Blit with OP_SRC bool flag_skip_trans = (flags & 2) != 0; // Blit with OP_OVER bool clear_dst = !flag_opaq && !flag_skip_trans;",
+   "// Calculate Spritesheet Offset",
+   "// Operations are relative to the currently active cell"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ManiacWritePicture",
+  "code": 3026,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:5683",
+  "stmts": [
+   "int target_type = com.parameters[1];",
+   "// Decode Flags",
+   "int flags = com.parameters[4];",
+   "// Prepare Bitmap",
+   "// Target: Screen (.screen)",
+   "// Target: Picture (.pic)",
+   "// Determine Spritesheet frame",
+   "// Retrieve bitmap",
+   "// Cannot change transparency of images that are not reloadable from a file (window and canvas)",
+   "// Appears to match Maniacs behaviour",
+   "// Fetch picture with correct transparency",
+   "// .dynamic: Reflect color tone, flash, and other effects",
+   "// Save logic",
+   "// Save to disk",
+   "// Ensure 'filename' has a valid extension (.png).",
+   "// Not ideal but figuring out the exact cache entry is complicated"
+  ],
+  "string": []
+ },
+ {
+  "fn": "OpenLoadMenu",
+  "code": 5001,
+  "min": 100,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:850",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ExitGame",
+  "code": 5002,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:4207",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ToggleAtbMode",
+  "code": 5003,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:867",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ToggleFullscreen",
+  "code": 5004,
+  "min": 100,
+  "max": -1,
+  "where": "game_interpreter.cpp:4220",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "OpenVideoOptions",
+  "code": 5005,
+  "min": 100,
+  "max": -1,
+  "where": "game_interpreter.cpp:4235",
+  "stmts": [
+   "// Don't interrupt other pending game scenes for the settings menu.",
+   "// FIXME: RPG_RT pops up an immediate modal dialog, while this",
+   "// does a normal scene call. This could result in interpreter timing differences."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowMessage",
+  "code": 10110,
+  "min": 0,
+  "max": 1,
+  "where": "game_interpreter.cpp:924",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowMessage(lcf::rpg::EventCommand const& com) { // code 10110 auto& frame = GetFrame();",
+   "// Set first line",
+   "// Check for continued lines via ShowMessage_2",
+   "// Handle Choices or number",
+   "// If next event command is show choices",
+   "// If choices fit on screen",
+   "pm.SetChoiceCancelType(next_cmd.parameters[0]);",
+   "// If next event command is input number and",
+   "// input number fits on screen",
+   "int digits = next_cmd.parameters[0];",
+   "int variable_id = next_cmd.parameters[1];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "MessageOptions",
+  "code": 10120,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:987",
+  "stmts": [
+   "bool Game_Interpreter::CommandMessageOptions(lcf::rpg::EventCommand const& com) { //code 10120 if (!Game_Message::CanShowMessage(main_flag)) {",
+   "Main_Data::game_system->SetMessageTransparent(com.parameters[0] != 0);",
+   "Main_Data::game_system->SetMessagePosition(com.parameters[1]);",
+   "Main_Data::game_system->SetMessagePositionFixed(com.parameters[2] == 0);",
+   "Main_Data::game_system->SetMessageContinueEvents(com.parameters[3] != 0);",
+   "// TODO: Maniac Patch Message Box Size and Font not implemented",
+   "// see https://jetrotal.github.io/CSA/#Display%20Text%20Options"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeFaceGraphic",
+  "code": 10130,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:1003",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeFaceGraphic(lcf::rpg::EventCommand const& com) { // Code 10130 if (!Game_Message::CanShowMessage(main_flag)) {",
+   "Main_Data::game_system->SetMessageFaceRightPosition(com.parameters[1] != 0);",
+   "Main_Data::game_system->SetMessageFaceFlipped(com.parameters[2] != 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowChoices",
+  "code": 10140,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:1032",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowChoices(lcf::rpg::EventCommand const& com) { // code 10140 auto& index = GetFrame().current_command;",
+   "// Choices setup",
+   "pm.SetChoiceCancelType(com.parameters[0]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "InputNumber",
+  "code": 10150,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:1065",
+  "stmts": [
+   "bool Game_Interpreter::CommandInputNumber(lcf::rpg::EventCommand const& com) { // code 10150 if (!Game_Message::CanShowMessage(main_flag)) {",
+   "int variable_id = com.parameters[1];",
+   "int digits = com.parameters[0];",
+   "// Continue"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ControlSwitches",
+  "code": 10210,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:1086",
+  "stmts": [
+   "bool Game_Interpreter::CommandControlSwitches(lcf::rpg::EventCommand const& com) { // code 10210 int start, end;",
+   "Output::Warning(\"ControlSwitches: Unsupported target evaluation mode {}\", com.parameters[0]);",
+   "int mode = com.parameters[3];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ControlVariables",
+  "code": 10220,
+  "min": 7,
+  "max": 10,
+  "where": "game_interpreter.cpp:1124",
+  "stmts": [
+   "bool Game_Interpreter::CommandControlVariables(lcf::rpg::EventCommand const& com) { // code 10220 int value = 0;",
+   "int operand = com.parameters[4];",
+   "case 0: // Constant",
+   "value = com.parameters[5];",
+   "case 1: // Var A ops B",
+   "value = Main_Data::game_variables->Get(com.parameters[5]);",
+   "case 2: // Number of var A ops B",
+   "value = Main_Data::game_variables->GetIndirect(com.parameters[5]);",
+   "// Random between range",
+   "int32_t arg1 = com.parameters[5];",
+   "int32_t arg2 = com.parameters[6];",
+   "arg1 = ValueOrVariableBitfield(com.parameters[7], 0, arg1);",
+   "arg2 = ValueOrVariableBitfield(com.parameters[7], 1, arg2);",
+   "// Items",
+   "int item = com.parameters[5];",
+   "item = ValueOrVariable(com.parameters[7], item);",
+   "value = ControlVariables::Item(com.parameters[6], item);",
+   "case 5: { // Hero int actor_id = com.parameters[5];",
+   "actor_id = ValueOrVariable(com.parameters[7], actor_id);",
+   "value = ControlVariables::Actor(com.parameters[6], actor_id);",
+   "// Characters",
+   "int event_id = com.parameters[5];",
+   "event_id = ValueOrVariable(com.parameters[7], event_id);",
+   "value = ControlVariables::Event(com.parameters[6], event_id, *this);",
+   "case 7: // More",
+   "value = ControlVariables::Other(com.parameters[5]);",
+   "int enemy_id = com.parameters[5];",
+   "enemy_id = ValueOrVariable(com.parameters[7], enemy_id);",
+   "// Battle related",
+   "value = ControlVariables::Enemy(com.parameters[6], enemy_id);",
+   "case 9: { // Party Member (Maniac) int party_idx = com.parameters[5];",
+   "party_idx = ValueOrVariable(com.parameters[7], party_idx);",
+   "value = ControlVariables::Party(com.parameters[6], party_idx);",
+   "// Switch (Maniac)",
+   "if (com.parameters[6] == 0) {",
+   "// Pow (Maniac)",
+   "int arg1 = ValueOrVariableBitfield(com.parameters[7], 0, com.parameters[5]);",
+   "int arg2 = ValueOrVariableBitfield(com.parameters[7], 1, com.parameters[6]);",
+   "// Sqrt (Maniac)",
+   "int arg = ValueOrVariableBitfield(com.parameters[7], 0, com.parameters[5]);",
+   "int mul = com.parameters[6];",
+   "// Sin (Maniac)",
+   "int arg2 = ValueOrVariableBitfield(com.parameters[7], 1, com.parameters[8]);",
+   "float mul = static_cast<float>(com.parameters[6]);",
+   "// Cos (Maniac)",
+   "// Atan2 (Maniac)",
+   "int arg1 = ValueOrVariableBitfield(com.parameters[8], 0, com.parameters[5]);",
+   "int arg2 = ValueOrVariableBitfield(com.parameters[8], 1, com.parameters[6]);",
+   "int mul = com.parameters[7];",
+   "// Min (Maniac)",
+   "// Max (Maniac)",
+   "// Abs (Maniac)",
+   "int arg = ValueOrVariableBitfield(com.parameters[6], 0, com.parameters[5]);",
+   "// Binary (Maniac)",
+   "int arg1 = ValueOrVariableBitfield(com.parameters[8], 0, com.parameters[6]);",
+   "int arg2 = ValueOrVariableBitfield(com.parameters[8], 1, com.parameters[7]);",
+   "value = ControlVariables::Binary(com.parameters[5], arg1, arg2);",
+   "// Ternary (Maniac)",
+   "int mode = com.parameters[10];",
+   "int arg1 = ValueOrVariableBitfield(mode, 0, com.parameters[6]);",
+   "int arg2 = ValueOrVariableBitfield(mode, 1, com.parameters[7]);",
+   "int op = com.parameters[5];",
+   "value = ValueOrVariableBitfield(mode, 2, com.parameters[8]);",
+   "value = ValueOrVariableBitfield(mode, 3, com.parameters[9]);",
+   "case 21: // Expression (Maniac)",
+   "value = ManiacPatch::ParseExpression(MakeSpan(com.parameters).subspan(6, com.parameters[5]), *this);",
+   "// Lerp (Maniac)",
+   "int mode = com.parameters[5];",
+   "int arg3 = ValueOrVariableBitfield(mode, 2, com.parameters[8]);",
+   "int arg4 = ValueOrVariableBitfield(mode, 3, com.parameters[9]);",
+   "// ArraySum (Maniac)",
+   "// ArrayMin (Maniac)",
+   "// ArrayMax (Maniac)",
+   "Output::Warning(\"ControlVariables: Unsupported target evaluation mode {}\", com.parameters[0]);",
+   "int operation = com.parameters[3];",
+   "// Single variable case - if this is random value, we already called the RNG earlier.",
+   "} else if (com.parameters[4] == 1) {",
+   "// Multiple variables - Direct variable lookup",
+   "int var_id = com.parameters[5];",
+   "} else if (com.parameters[4] == 2) {",
+   "// Multiple variables - Indirect variable lookup",
+   "} else if (com.parameters[4] == 3) {",
+   "// Multiple variables - random",
+   "int rmax = max(com.parameters[5], com.parameters[6]);",
+   "int rmin = min(com.parameters[5], com.parameters[6]);",
+   "// Multiple variables - constant"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TimerOperation",
+  "code": 10230,
+  "min": 5,
+  "max": 5,
+  "where": "game_interpreter.cpp:1628",
+  "stmts": [
+   "bool Game_Interpreter::CommandTimerOperation(lcf::rpg::EventCommand const& com) { // code 10230 int timer_id = 0;",
+   "timer_id = com.parameters[5];",
+   "switch (com.parameters[0]) {",
+   "case 0: seconds = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "case 1: visible = com.parameters[3] != 0;",
+   "battle = com.parameters[4] != 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeGold",
+  "code": 10310,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:1658",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeGold(lcf::rpg::EventCommand const& com) { // Code 10310 int value;",
+   "value = OperateValue( com.parameters[0], com.parameters[1], com.parameters[2] );",
+   "// Continue"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeItems",
+  "code": 10320,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:1672",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeItems(lcf::rpg::EventCommand const& com) { // Code 10320 int value;",
+   "value = OperateValue( com.parameters[0], com.parameters[3], com.parameters[4] );",
+   "// Add item can't be used to remove an item and",
+   "// remove item can't be used to add one",
+   "if (com.parameters[0] == 1) {",
+   "// Substract",
+   "// Add",
+   "if (com.parameters[1] == 0) {",
+   "// Item by const number",
+   "Main_Data::game_party->AddItem(com.parameters[2], value);",
+   "// Item by variable",
+   "Main_Data::game_party->AddItem( Main_Data::game_variables->Get(com.parameters[2]), value );",
+   "// Continue"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangePartyMember",
+  "code": 10330,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:1709",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangePartyMember(lcf::rpg::EventCommand const& com) { // Code 10330 Game_Actor* actor;",
+   "int id = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "if (com.parameters[0] == 0) {",
+   "// Add members",
+   "// Remove members",
+   "// Continue"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeExp",
+  "code": 10410,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:1743",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeExp(lcf::rpg::EventCommand const& com) { // Code 10410 bool show_msg = com.parameters[5];",
+   "int value = OperateValue( com.parameters[2], com.parameters[3], com.parameters[4] );",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeLevel",
+  "code": 10420,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:1773",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeLevel(lcf::rpg::EventCommand const& com) { // Code 10420 bool show_msg = com.parameters[5];",
+   "int value = OperateValue( com.parameters[2], com.parameters[3], com.parameters[4] );",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeParameters",
+  "code": 10430,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:1804",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeParameters(lcf::rpg::EventCommand const& com) { // Code 10430 int value = OperateValue( com.parameters[2], com.parameters[4], com.parameters[5] );",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {",
+   "switch (com.parameters[3]) {",
+   "case 0: // Max HP",
+   "case 1: // Max MP",
+   "case 2: // Attack",
+   "case 3: // Defense",
+   "case 4: // Spirit",
+   "case 5: // Agility"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSkills",
+  "code": 10440,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:1844",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSkills(lcf::rpg::EventCommand const& com) { // Code 10440 bool remove = com.parameters[2] != 0;",
+   "int skill_id = ValueOrVariable(com.parameters[3], com.parameters[4]);",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeEquipment",
+  "code": 10450,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:1859",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeEquipment(lcf::rpg::EventCommand const& com) { // Code 10450 int item_id;",
+   "switch (com.parameters[2]) {",
+   "case 0: item_id = ValueOrVariable(com.parameters[3], com.parameters[4]);",
+   "slot = com.parameters[3] + 1;",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {",
+   "for (const auto &actor : GetActors(com.parameters[0], com.parameters[1])) {",
+   "// Assign to 2nd weapon slot when empty"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeHP",
+  "code": 10460,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:1924",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeHP(lcf::rpg::EventCommand const& com) { // Code 10460 bool remove = com.parameters[2] != 0;",
+   "int amount = ValueOrVariable(com.parameters[3], com.parameters[4]);",
+   "bool lethal = com.parameters[5] != 0;",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSP",
+  "code": 10470,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:1950",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSP(lcf::rpg::EventCommand const& com) { // Code 10470 bool remove = com.parameters[2] != 0;",
+   "int amount = ValueOrVariable(com.parameters[3], com.parameters[4]);",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeCondition",
+  "code": 10480,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:1968",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeCondition(lcf::rpg::EventCommand const& com) { // Code 10480 bool remove = com.parameters[2] != 0;",
+   "int state_id = com.parameters[3];",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {",
+   "// RPG_RT: On the map, will remove battle states even if actor has",
+   "// state inflicted by equipment.",
+   "// RPG_RT always adds states from event commands, even battle states."
+  ],
+  "string": []
+ },
+ {
+  "fn": "FullHeal",
+  "code": 10490,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:1990",
+  "stmts": [
+   "bool Game_Interpreter::CommandFullHeal(lcf::rpg::EventCommand const& com) { // Code 10490 for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "SimulatedAttack",
+  "code": 10500,
+  "min": 8,
+  "max": 7,
+  "where": "game_interpreter.cpp:2003",
+  "stmts": [
+   "bool Game_Interpreter::CommandSimulatedAttack(lcf::rpg::EventCommand const& com) { // code 10500 int atk = com.parameters[2];",
+   "int def = com.parameters[3];",
+   "int spi = com.parameters[4];",
+   "int var = com.parameters[5];",
+   "for (const auto& actor : GetActors(com.parameters[0], com.parameters[1])) {",
+   "if (com.parameters[6] != 0) {",
+   "Main_Data::game_variables->Set(com.parameters[7], result);",
+   "RuntimePatches::OnVariableChanged(com.parameters[7]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeHeroName",
+  "code": 10610,
+  "min": 1,
+  "max": -1,
+  "where": "game_interpreter.cpp:2193",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeHeroName(lcf::rpg::EventCommand const& com) { // code 10610 int id = ValueOrVariableBitfield(com, 1, 0, 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeHeroTitle",
+  "code": 10620,
+  "min": 1,
+  "max": -1,
+  "where": "game_interpreter.cpp:2206",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeHeroTitle(lcf::rpg::EventCommand const& com) { // code 10620 int id = ValueOrVariableBitfield(com, 1, 0, 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSpriteAssociation",
+  "code": 10630,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:2219",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSpriteAssociation(lcf::rpg::EventCommand const& com) { // code 10630 int id = ValueOrVariableBitfield(com, 3, 0, 0);",
+   "bool transparent = com.parameters[2] != 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeActorFace",
+  "code": 10640,
+  "min": 2,
+  "max": -1,
+  "where": "game_interpreter.cpp:2237",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeActorFace(lcf::rpg::EventCommand const& com) { // code 10640 int id = ValueOrVariableBitfield(com, 2, 0, 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeVehicleGraphic",
+  "code": 10650,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:2251",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeVehicleGraphic(lcf::rpg::EventCommand const& com) { // code 10650 Game_Vehicle::Type vehicle_id = (Game_Vehicle::Type) (com.parameters[0] + 1);",
+   "int vehicle_index = com.parameters[1];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSystemBGM",
+  "code": 10660,
+  "min": 5,
+  "max": 0,
+  "where": "game_interpreter.cpp:2269",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSystemBGM(lcf::rpg::EventCommand const& com) { //code 10660 lcf::rpg::Music music;",
+   "int context = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSystemSFX",
+  "code": 10670,
+  "min": 4,
+  "max": 0,
+  "where": "game_interpreter.cpp:2283",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSystemSFX(lcf::rpg::EventCommand const& com) { //code 10670 lcf::rpg::Sound sound;",
+   "int context = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSystemGraphics",
+  "code": 10680,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:2296",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSystemGraphics(lcf::rpg::EventCommand const& com) { // code 10680 std::string name = ToString(CommandStringOrVariableBitfield(com, 2, 0, 3));",
+   "Main_Data::game_system->SetSystemGraphic(name, static_cast<lcf::rpg::System::Stretch>(com.parameters[0]), static_cast<lcf::rpg::System::Font>(com.parameters[1]));"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeScreenTransitions",
+  "code": 10690,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:2306",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeScreenTransitions(lcf::rpg::EventCommand const& com) { // code 10690 Main_Data::game_system->SetTransition(com.parameters[0], com.parameters[1]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EnemyEncounter",
+  "code": 10710,
+  "min": 10,
+  "max": 8,
+  "where": "game_interpreter_map.cpp:286",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEnemyEncounter(lcf::rpg::EventCommand const& com) { // code 10710 if (Game_Message::IsMessageActive()) {",
+   "args.troop_id = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "switch (com.parameters[2]) {",
+   "args.formation = static_cast<lcf::rpg::System::BattleFormation>(com.parameters[7]);",
+   "case 2: args.terrain_id = com.parameters[8];",
+   "auto escape_mode = com.parameters[3]; // 0 disallow, 1 end event processing, 2 victory/escape custom handler auto defeat_mode = com.parameters[4]; // 0 game over, 1 victory/defeat custom handler if (escape_mode == 1) {",
+   "args.first_strike = com.parameters[5] != 0;",
+   "args.condition = static_cast<lcf::rpg::System::BattleCondition>(com.parameters[6]);",
+   "// save game compatibility with RPG_RT"
+  ],
+  "string": []
+ },
+ {
+  "fn": "OpenShop",
+  "code": 10720,
+  "min": 4,
+  "max": 2,
+  "where": "game_interpreter_map.cpp:383",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandOpenShop(lcf::rpg::EventCommand const& com) { // code 10720 if (Game_Message::IsMessageActive()) {",
+   "switch (com.parameters[0]) {",
+   "auto shop_type = com.parameters[1];",
+   "// Not used, but left here for documentation purposes",
+   "// bool has_shop_handlers = com.parameters[2] != 0;",
+   "// save game compatibility with RPG_RT"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowInn",
+  "code": 10730,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_map.cpp:449",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandShowInn(lcf::rpg::EventCommand const& com) { // code 10730 int inn_type = com.parameters[0];",
+   "int inn_price = com.parameters[1];",
+   "// Not used, but left here for documentation purposes",
+   "// bool has_inn_handlers = com.parameters[2] != 0;",
+   "// Skip prompt.",
+   "// Emulates RPG_RT behavior (Bug?) Inn's called by parallel events",
+   "// overwrite the current message.",
+   "// save game compatibility with RPG_RT"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EnterHeroName",
+  "code": 10740,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_map.cpp:562",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEnterHeroName(lcf::rpg::EventCommand const& com) { // code 10740 if (Game_Message::IsMessageActive()) {",
+   "auto actor_id = com.parameters[0];",
+   "auto charset = com.parameters[1];",
+   "auto use_default_name = com.parameters[2];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Teleport",
+  "code": 10810,
+  "min": 3,
+  "max": 3,
+  "where": "game_interpreter_map.cpp:587",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandTeleport(lcf::rpg::EventCommand const& com) { // Code 10810 // TODO: if in battle return true",
+   "int map_id = com.parameters[0];",
+   "int x = com.parameters[1];",
+   "int y = com.parameters[2];",
+   "// RPG2k3 feature",
+   "direction = com.parameters[3] - 1;",
+   "// Parallel events should keep on running in 2k and 2k3, unlike in later versions"
+  ],
+  "string": []
+ },
+ {
+  "fn": "MemorizeLocation",
+  "code": 10820,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:2311",
+  "stmts": [
+   "bool Game_Interpreter::CommandMemorizeLocation(lcf::rpg::EventCommand const& com) { // code 10820 Game_Character *player = Main_Data::game_player.get();",
+   "int var_map_id = com.parameters[0];",
+   "int var_x = com.parameters[1];",
+   "int var_y = com.parameters[2];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "RecallToLocation",
+  "code": 10830,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_map.cpp:259",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandRecallToLocation(lcf::rpg::EventCommand const& com) { // Code 10830 if (Game_Message::IsMessageActive()) {",
+   "int var_map_id = com.parameters[0];",
+   "int var_x = com.parameters[1];",
+   "int var_y = com.parameters[2];",
+   "// Parallel events should keep on running in 2k and 2k3, unlike in later versions"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EnterExitVehicle",
+  "code": 10840,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:618",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEnterExitVehicle(lcf::rpg::EventCommand const& /* com */) { // code 10840 Main_Data::game_player->GetOnOffVehicle();"
+  ],
+  "string": []
+ },
+ {
+  "fn": "SetVehicleLocation",
+  "code": 10850,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:2324",
+  "stmts": [
+   "bool Game_Interpreter::CommandSetVehicleLocation(lcf::rpg::EventCommand const& com) { // code 10850 Game_Vehicle::Type vehicle_id = (Game_Vehicle::Type) (com.parameters[0] + 1);",
+   "// SetVehicleLocation moves the party, too, when she is in the referenced",
+   "// vehicle. In RPG_RT a party that is in no vehicle has the vehicle_id -1.",
+   "// Due to this implementation detail passing -1 as vehicle_id will move the",
+   "// party instead.",
+   "// 0 because we adjust all vehicle IDs by +1 to match the lcf values",
+   "int map_id = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "int x = ValueOrVariable(com.parameters[1], com.parameters[3]);",
+   "int y = ValueOrVariable(com.parameters[1], com.parameters[4]);",
+   "// Check if the party is in the current vehicle and transfer the party together with it",
+   "// This fixes a bug in Yume2kki on map 3D Underworld (ID 1884)",
+   "// The map uses a MoveRoute with a jump and SetVehicleLocation for party movement in a tight loop which",
+   "// causes heavy flickering in our Player.",
+   "// TODO: This fix does not appear to be completely correct as RPG_RT does not reset the jump flag here",
+   "// but the \"damage\" is reduced because SetVehicleLocation -1 cannot happen without patching the game.",
+   "// This implements a bug in RPG_RT which allows moving the party to a new map while boarded (or when using -1)",
+   "// without doing a teleport + transition.",
+   "// In player we implement this as an async \"Quick Teleport\" which immediately switches to",
+   "// the other map with no transition and no change in screen effects such as pictures and",
+   "// battle animations."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeEventLocation",
+  "code": 10860,
+  "min": 4,
+  "max": 4,
+  "where": "game_interpreter.cpp:2387",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeEventLocation(lcf::rpg::EventCommand const& com) { // Code 10860 int event_id = com.parameters[0];",
+   "const auto x = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "const auto y = ValueOrVariable(com.parameters[1], com.parameters[3]);",
+   "// RPG2k3 feature",
+   "direction = com.parameters[4] - 1;",
+   "// Only for the constant case, not for variables",
+   "if (com.parameters[1] == 0 && direction != -1) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TradeEventLocations",
+  "code": 10870,
+  "min": 2,
+  "max": -1,
+  "where": "game_interpreter.cpp:2410",
+  "stmts": [
+   "bool Game_Interpreter::CommandTradeEventLocations(lcf::rpg::EventCommand const& com) { // Code 10870 int event1_id = ValueOrVariableBitfield(com, 2, 0, 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "StoreTerrainID",
+  "code": 10910,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:2433",
+  "stmts": [
+   "bool Game_Interpreter::CommandStoreTerrainID(lcf::rpg::EventCommand const& com) { // code 10820 int x = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int y = ValueOrVariable(com.parameters[0], com.parameters[2]);",
+   "int var_id = com.parameters[3];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "StoreEventID",
+  "code": 10920,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:2443",
+  "stmts": [
+   "bool Game_Interpreter::CommandStoreEventID(lcf::rpg::EventCommand const& com) { // code 10920 int x = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int y = ValueOrVariable(com.parameters[0], com.parameters[2]);",
+   "int var_id = com.parameters[3];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EraseScreen",
+  "code": 11010,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:2454",
+  "stmts": [
+   "bool Game_Interpreter::CommandEraseScreen(lcf::rpg::EventCommand const& com) { // code 11010 if (Game_Message::IsMessageActive()) {",
+   "// Emulates RPG_RT behavior where any transition out is skipped when these scenes are pending.",
+   "// Transition commands in battle have glitchy behavior in RPG_RT, but they don't affect the map.",
+   "// We disable in them in Player.",
+   "switch (com.parameters[0]) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowScreen",
+  "code": 11020,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:2547",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowScreen(lcf::rpg::EventCommand const& com) { // code 11020 if (Game_Message::IsMessageActive()) {",
+   "// Transition commands in battle have glitchy behavior in RPG_RT, but they don't affect the map.",
+   "// We disable in them in Player.",
+   "switch (com.parameters[0]) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TintScreen",
+  "code": 11030,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:2633",
+  "stmts": [
+   "bool Game_Interpreter::CommandTintScreen(lcf::rpg::EventCommand const& com) { // code 11030 Game_Screen* screen = Main_Data::game_screen.get();",
+   "int r = com.parameters[0];",
+   "int g = com.parameters[1];",
+   "int b = com.parameters[2];",
+   "int s = com.parameters[3];",
+   "int tenths = com.parameters[4];",
+   "bool wait = com.parameters[5] != 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "FlashScreen",
+  "code": 11040,
+  "min": 6,
+  "max": 6,
+  "where": "game_interpreter.cpp:2650",
+  "stmts": [
+   "bool Game_Interpreter::CommandFlashScreen(lcf::rpg::EventCommand const& com) { // code 11040 Game_Screen* screen = Main_Data::game_screen.get();",
+   "int r = com.parameters[0];",
+   "int g = com.parameters[1];",
+   "int b = com.parameters[2];",
+   "int s = com.parameters[3];",
+   "int tenths = com.parameters[4];",
+   "bool wait = com.parameters[5] != 0;",
+   "switch (com.parameters[6]) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShakeScreen",
+  "code": 11050,
+  "min": 4,
+  "max": 4,
+  "where": "game_interpreter.cpp:2682",
+  "stmts": [
+   "bool Game_Interpreter::CommandShakeScreen(lcf::rpg::EventCommand const& com) { // code 11050 Game_Screen* screen = Main_Data::game_screen.get();",
+   "int strength = com.parameters[0];",
+   "int speed = com.parameters[1];",
+   "int tenths = com.parameters[2];",
+   "bool wait = com.parameters[3] != 0;",
+   "// params array is size 4 in 2k and 2k games ported to 2k3.",
+   "shake_cmd = com.parameters[4];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PanScreen",
+  "code": 11060,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter_map.cpp:624",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandPanScreen(lcf::rpg::EventCommand const& com) { // code 11060 int direction;",
+   "switch (com.parameters[0]) {",
+   "case 0: // Lock player.LockPan();",
+   "case 1: // Unlock player.UnlockPan();",
+   "case 2: // Pan direction = com.parameters[1];",
+   "distance = com.parameters[2];",
+   "// FIXME: For an \"instant pan\" Yume2kki passes a huge value (53) here",
+   "// which crashes depending on the hardware",
+   "speed = Utils::Clamp<int>(com.parameters[3], 1, 6);",
+   "waiting_pan_screen = com.parameters[4] != 0;",
+   "case 3: // Reset speed = Utils::Clamp<int>(com.parameters[3], 1, 6);",
+   "// Pixel scrolling with h/v offsets",
+   "bool centered = false; // absolute from default pan (centered on hero) bool relative = false; // relative to current camera int h = ValueOrVariableBitfield(com, 1, 0, 2);",
+   "waiting_pan_screen = (com.parameters[4] & 0x01) != 0;",
+   "case 4: // Relative Pixel Pan (speed) centered = false;",
+   "case 5: // Relative Pixel Pan (interpolated) centered = false;",
+   "case 6: // Absolute Pixel Pan (speed) centered = (com.parameters[4] & 0x02) != 0;",
+   "relative = (com.parameters[4] & 0x04) != 0;",
+   "case 7: // Absolute Pixel Pan (interpolated) centered = (com.parameters[4] & 0x02) != 0;",
+   "// RPG_RT uses the max wait for all pending pan commands, not just the current one."
+  ],
+  "string": []
+ },
+ {
+  "fn": "WeatherEffects",
+  "code": 11070,
+  "min": 2,
+  "max": 1,
+  "where": "game_interpreter.cpp:2716",
+  "stmts": [
+   "bool Game_Interpreter::CommandWeatherEffects(lcf::rpg::EventCommand const& com) { // code 11070 Game_Screen* screen = Main_Data::game_screen.get();",
+   "int type = com.parameters[0];",
+   "int str = com.parameters[1];",
+   "// Few games use a greater strength value to achieve more intense but glitchy weather"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowPicture",
+  "code": 11110,
+  "min": 30,
+  "max": 31,
+  "where": "game_interpreter.cpp:2827",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowPicture(lcf::rpg::EventCommand const& com) { // code 11110 // Older versions of RPG_RT block pictures when message active.",
+   "int pic_id = com.parameters[0];",
+   "// Maniac Patch uses the upper bits for X/Y origin, mask it away",
+   "int pos_mode = ManiacBitmask(com.parameters[1], 0xFF);",
+   "params.position_x = ValueOrVariable(pos_mode, com.parameters[2]);",
+   "params.position_y = ValueOrVariable(pos_mode, com.parameters[3]);",
+   "params.fixed_to_map = com.parameters[4] > 0;",
+   "params.magnify_width = com.parameters[5];",
+   "params.use_transparent_color = com.parameters[7] > 0;",
+   "params.top_trans = com.parameters[6];",
+   "params.red = com.parameters[8];",
+   "params.green = com.parameters[9];",
+   "params.blue = com.parameters[10];",
+   "params.saturation = com.parameters[11];",
+   "params.effect_mode = com.parameters[12];",
+   "params.effect_power = com.parameters[13];",
+   "// RPG2k3 sets this chunk. Versions < 1.12 let you specify separate top and bottom",
+   "// transparency. >= 1.12 Editor only let you set one transparency field but it affects",
+   "// both chunks here.",
+   "// Maniac Patch uses the upper bits for flags, mask it away",
+   "params.bottom_trans = ManiacBitmask(com.parameters[14], 0xFF);",
+   "// Corner case when 2k maps are used in 2k3 (pre-1.10) and don't contain this chunk",
+   "// Ensure correct size",
+   "// Handling of RPG2k3 1.12 chunks",
+   "pic_id = ValueOrVariableBitfield(com.parameters[17], 0, pic_id);",
+   "pic_id = ValueOrVariable(com.parameters[17], pic_id);",
+   "if (com.parameters[19] != 0) {",
+   "int var = Main_Data::game_variables->Get(com.parameters[19]);",
+   "params.name = PicPointerPatch::ReplaceName(params.name, var, com.parameters[18]);",
+   "// Color tint using variables",
+   "params.red = ValueOrVariableBitfield(com.parameters[17], 3, params.red);",
+   "params.green = ValueOrVariableBitfield(com.parameters[17], 3, params.green);",
+   "params.blue = ValueOrVariableBitfield(com.parameters[17], 3, params.blue);",
+   "params.saturation = ValueOrVariableBitfield(com.parameters[17], 3, params.saturation);",
+   "params.magnify_width = ValueOrVariableBitfield(com.parameters[20], 0, params.magnify_width);",
+   "if (Player::IsPatchManiac() && com.parameters.size() > 31 && com.parameters[20] >= 16) {",
+   "// The >= 16 check is needed because this bit is set when independent width/height scaling is used",
+   "// Since version 240423, Maniacs supports width/height scaling for special effects pictures.",
+   "params.magnify_height = ValueOrVariableBitfield((com.parameters[20] >> 1), 1, com.parameters[31]);",
+   "params.top_trans = ValueOrVariable(com.parameters[21], params.top_trans);",
+   "if (com.parameters[22] > 0) {",
+   "// If spritesheet is enabled",
+   "params.spritesheet_cols = com.parameters[22];",
+   "params.spritesheet_rows = com.parameters[23];",
+   "// Animate and index selection are exclusive",
+   "if (com.parameters[24] == 2) {",
+   "params.spritesheet_speed = com.parameters[25];",
+   "params.spritesheet_play_once = com.parameters[26];",
+   "// Picture data / LSD data frame number is 0 based, while event parameter counts from 1.",
+   "params.spritesheet_frame = ValueOrVariable(com.parameters[24], com.parameters[25]) - 1;",
+   "params.map_layer = com.parameters[27];",
+   "params.battle_layer = com.parameters[28];",
+   "params.flags = com.parameters[29];",
+   "int flags = com.parameters[14] >> 8;",
+   "params.origin = com.parameters[1] >> 8;",
+   "params.effect_power = ValueOrVariableBitfield(com.parameters[16], 0, params.effect_power);",
+   "int divisor = ValueOrVariableBitfield(com.parameters[16], 1, com.parameters[15]);",
+   "// Sanitize input",
+   "// RPG_RT will crash if you ask for a picture id greater than the limit that",
+   "// version of the engine allows. We allow an arbitrary number of pictures in Player."
+  ],
+  "string": []
+ },
+ {
+  "fn": "MovePicture",
+  "code": 11120,
+  "min": 22,
+  "max": 21,
+  "where": "game_interpreter.cpp:2974",
+  "stmts": [
+   "bool Game_Interpreter::CommandMovePicture(lcf::rpg::EventCommand const& com) { // code 11120 // Older versions of RPG_RT block pictures when message active.",
+   "int pic_id = com.parameters[0];",
+   "// Maniac Patch uses the upper bits for X/Y origin, mask it away",
+   "int pos_mode = ManiacBitmask(com.parameters[1], 0xFF);",
+   "params.position_x = ValueOrVariable(pos_mode, com.parameters[2]);",
+   "params.position_y = ValueOrVariable(pos_mode, com.parameters[3]);",
+   "params.magnify_width = com.parameters[5];",
+   "params.top_trans = com.parameters[6];",
+   "params.red = com.parameters[8];",
+   "params.green = com.parameters[9];",
+   "params.blue = com.parameters[10];",
+   "params.saturation = com.parameters[11];",
+   "params.effect_mode = com.parameters[12];",
+   "params.effect_power = com.parameters[13];",
+   "params.duration = com.parameters[14];",
+   "// Starting from here are Maniac Extensions",
+   "// TODO: The extensions are not implemented",
+   "bool relative = false; // new position is relative to current // when true these values preserve the values from a previous Show/MovePicture call",
+   "// Coordinates consider the scaled picture (when the origin is not centered)",
+   "int opts = com.parameters[15];",
+   "// Bit 7 is unused",
+   "options.wait = com.parameters[15] != 0;",
+   "// Ensure correct size",
+   "// Handling of RPG2k3 1.12 chunks",
+   "// Maniac Patch uses the upper bits for \"wait is variable\", mask it away",
+   "pic_id = ValueOrVariable(ManiacBitmask(com.parameters[17], 0xFF), pic_id);",
+   "// Currently unused by RPG Maker",
+   "//int chars_to_replace = com.parameters[18];",
+   "//int replace_with = com.parameters[19];",
+   "if (com.parameters[17] >= 4096 && Player::IsPatchManiac()) {",
+   "// Color tint using variables",
+   "params.red = ValueOrVariableBitfield(com.parameters[17], 3, params.red);",
+   "params.green = ValueOrVariableBitfield(com.parameters[17], 3, params.green);",
+   "params.blue = ValueOrVariableBitfield(com.parameters[17], 3, params.blue);",
+   "params.saturation = ValueOrVariableBitfield(com.parameters[17], 3, params.saturation);",
+   "params.magnify_width = ValueOrVariableBitfield(com.parameters[20], 0, params.magnify_width);",
+   "if (Player::IsPatchManiac() && com.parameters.size() > 20 && com.parameters[20] >= 16) {",
+   "// The >= 16 check is needed because this bit is set when independent width/height scaling is used",
+   "// Since version 240423, Maniacs supports width/height scaling for special effects pictures.",
+   "params.magnify_height = ValueOrVariableBitfield((com.parameters[20] >> 1), 1, com.parameters[18]);",
+   "params.top_trans = ValueOrVariable(com.parameters[21], params.top_trans);",
+   "// RPG2k and RPG2k3 1.10 do not support this option",
+   "int flags = com.parameters[16] >> 8;",
+   "params.duration = ValueOrVariableBitfield(com.parameters[17], 2, params.duration);",
+   "params.origin = com.parameters[1] >> 8;",
+   "params.effect_power = ValueOrVariableBitfield(com.parameters[4], 0, params.effect_power);",
+   "int divisor = ValueOrVariableBitfield(com.parameters[4], 1, com.parameters[7]);",
+   "// Corner case when 2k maps are used in 2k3 (pre-1.10) and don't contain this chunk",
+   "params.bottom_trans = param_size > 16 ? com.parameters[16] : params.top_trans;",
+   "// Sanitize input"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ErasePicture",
+  "code": 11130,
+  "min": 1,
+  "max": 2,
+  "where": "game_interpreter.cpp:3129",
+  "stmts": [
+   "bool Game_Interpreter::CommandErasePicture(lcf::rpg::EventCommand const& com) { // code 11130 // Older versions of RPG_RT block pictures when message active.",
+   "int pic_id = com.parameters[0];",
+   "// Handling of RPG2k3 1.12 chunks",
+   "int id_type = com.parameters[1];",
+   "case 0: // Erase single picture specified by constant",
+   "case 1: // Erase single picture referenced by variable",
+   "case 2: // Erase [Arg0, Arg2]",
+   "pic_id_max = com.parameters[2];",
+   "case 3: // Erase [V[Arg0], V[Arg2]]",
+   "pic_id_max = Main_Data::game_variables->Get(com.parameters[2]);",
+   "case 4: // Erase single picture referenced by variable indirect",
+   "case 5: // Erase all pictures"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowBattleAnimation",
+  "code": 11210,
+  "min": 3,
+  "max": 3,
+  "where": "game_interpreter_map.cpp:699",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandShowBattleAnimation(lcf::rpg::EventCommand const& com) { // code 11210 int animation_id = com.parameters[0];",
+   "int evt_id = com.parameters[1];",
+   "bool waiting_battle_anim = com.parameters[2] > 0;",
+   "bool global = com.parameters[3] > 0;",
+   "int animation_id = com.parameters[0];",
+   "int target = com.parameters[1];",
+   "bool waiting_battle_anim = com.parameters[2] != 0;",
+   "allies = com.parameters[3] != 0;",
+   "// Allies counted from 1"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PlayerVisibility",
+  "code": 11310,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3205",
+  "stmts": [
+   "bool Game_Interpreter::CommandPlayerVisibility(lcf::rpg::EventCommand const& com) { // code 11310 bool hidden = (com.parameters[0] == 0);",
+   "// RPG_RT does this here."
+  ],
+  "string": []
+ },
+ {
+  "fn": "FlashSprite",
+  "code": 11320,
+  "min": 7,
+  "max": 6,
+  "where": "game_interpreter_map.cpp:721",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandFlashSprite(lcf::rpg::EventCommand const& com) { // code 11320 int event_id = ValueOrVariableBitfield(com, 7, 0, 0);",
+   "int tenths = com.parameters[5];",
+   "bool wait = com.parameters[6] > 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "MoveEvent",
+  "code": 11330,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter.cpp:3215",
+  "stmts": [
+   "bool Game_Interpreter::CommandMoveEvent(lcf::rpg::EventCommand const& com) { // code 11330 int event_id = ValueOrVariableBitfield(com.parameters[2], 2, com.parameters[0]);",
+   "int repeat = ManiacBitmask(com.parameters[2], 0x1);",
+   "// If the event is a vehicle in use, push the commands to the player instead",
+   "int move_freq = com.parameters[1];",
+   "// Invalid values",
+   "route.skippable = com.parameters[3] != 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ProceedWithMovement",
+  "code": 11340,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:743",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandProceedWithMovement(lcf::rpg::EventCommand const& /* com */) { // code 11340 _state.wait_movement = true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "HaltAllMovement",
+  "code": 11350,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:748",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandHaltAllMovement(lcf::rpg::EventCommand const& /* com */) { // code 11350 Game_Map::RemoveAllPendingMoves();"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Wait",
+  "code": 11410,
+  "min": 1,
+  "max": 2,
+  "where": "game_interpreter.cpp:2030",
+  "stmts": [
+   "bool Game_Interpreter::CommandWait(lcf::rpg::EventCommand const& com) { // code 11410 auto& index = GetFrame().current_command;",
+   "// Wait a given time",
+   "SetupWait(com.parameters[0]);",
+   "if (!maniac && com.parameters.size() > 1 && com.parameters[1] == 0) {",
+   "if (maniac && com.parameters.size() > 1 && com.parameters[1] != 1) {",
+   "int wait_type = com.parameters[1];",
+   "mode = com.parameters[2];",
+   "int duration = ValueOrVariable(mode, com.parameters[0]);",
+   "// Wait until decision key pressed, but skip the first frame so that",
+   "// it ignores keys that were pressed before this command started.",
+   "// FIXME: Is this behavior correct?"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PlayBGM",
+  "code": 11510,
+  "min": 4,
+  "max": -1,
+  "where": "game_interpreter.cpp:2077",
+  "stmts": [
+   "bool Game_Interpreter::CommandPlayBGM(lcf::rpg::EventCommand const& com) { // code 11510 lcf::rpg::Music music;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "FadeOutBGM",
+  "code": 11520,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:2090",
+  "stmts": [
+   "bool Game_Interpreter::CommandFadeOutBGM(lcf::rpg::EventCommand const& com) { // code 11520 int fadeout = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "MemorizeBGM",
+  "code": 11530,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:3246",
+  "stmts": [
+   "bool Game_Interpreter::CommandMemorizeBGM(lcf::rpg::EventCommand const& /* com */) { // code 11530 Main_Data::game_system->MemorizeBGM();"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PlayMemorizedBGM",
+  "code": 11540,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:3251",
+  "stmts": [
+   "bool Game_Interpreter::CommandPlayMemorizedBGM(lcf::rpg::EventCommand const& /* com */) { // code 11540 Main_Data::game_system->PlayMemorizedBGM();"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PlaySound",
+  "code": 11550,
+  "min": 3,
+  "max": -1,
+  "where": "game_interpreter.cpp:2096",
+  "stmts": [
+   "bool Game_Interpreter::CommandPlaySound(lcf::rpg::EventCommand const& com) { // code 11550 lcf::rpg::Sound sound;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "PlayMovie",
+  "code": 11560,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter_map.cpp:753",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandPlayMovie(lcf::rpg::EventCommand const& com) { // code 11560 if (Game_Message::IsMessageActive()) {",
+   "int pos_x = ValueOrVariable(com.parameters[0], com.parameters[1]);",
+   "int pos_y = ValueOrVariable(com.parameters[0], com.parameters[2]);",
+   "int res_x = com.parameters[3];",
+   "int res_y = com.parameters[4];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "KeyInputProc",
+  "code": 11610,
+  "min": 5,
+  "max": 7,
+  "where": "game_interpreter.cpp:3325",
+  "stmts": [
+   "bool Game_Interpreter::CommandKeyInputProc(lcf::rpg::EventCommand const& com) { // code 11610 int var_id = com.parameters[0];",
+   "bool wait = com.parameters[1] != 0;",
+   "// While waiting the variable is reset to 0 each frame.",
+   "// Maniac Patch aware check functions for parameters that handle",
+   "// keyboard and mouse through a bitmask",
+   "return (com.parameters[idx] & 1) != 0;",
+   "return com.parameters[idx] != 0;",
+   "// All engines support older versions of the command depending on the",
+   "// length of the parameter list",
+   "// For Rpg2k <1.50 (later versions got individual key checks)",
+   "if (com.parameters[2] != 0) {",
+   "// For Rpg2k >=1.50",
+   "_keyinput.keys[Keys::eShift] = com.parameters[5] != 0;",
+   "if ((param_size < 10 || Player::IsRPG2k3Legacy()) && com.parameters[2] != 0) {",
+   "// For RPG2k3 <1.05 (later versions got individual key checks)",
+   "_keyinput.time_variable = param_size > 7 ? com.parameters[7] : 0; // Attention: int, not bool _keyinput.timed = check_key(8u);",
+   "// For Rpg2k3 >=1.05",
+   "// ManiacPatch Middle & Wheel only handled for 2k3 Major Updated,",
+   "// the only version that has this patch",
+   "// Since RPG2k3 1.05",
+   "// Support for RPG2k >=1.50 games imported into RPG2k3",
+   "bool result = (com.parameters[idx] & 2) != 0;",
+   "// RPG_RT will reset all trigger key states when a waiting key input proc command is executed,",
+   "// which means we always wait at least 1 frame to continue. Keys which are held down are not reset.",
+   "// This also prevents player actions for this frame such as summoning the menu or triggering events."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeMapTileset",
+  "code": 11710,
+  "min": 1,
+  "max": -1,
+  "where": "game_interpreter.cpp:3454",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeMapTileset(lcf::rpg::EventCommand const& com) { // code 11710 int chipset_id = ValueOrVariableBitfield(com, 1, 0, 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangePBG",
+  "code": 11720,
+  "min": 6,
+  "max": 4,
+  "where": "game_interpreter.cpp:3473",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangePBG(lcf::rpg::EventCommand const& com) { // code 11720 Game_Map::Parallax::Params params;",
+   "params.scroll_horz = com.parameters[0] != 0;",
+   "params.scroll_vert = com.parameters[1] != 0;",
+   "params.scroll_horz_auto = com.parameters[2] != 0;",
+   "params.scroll_vert_auto = com.parameters[4] != 0;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeEncounterSteps",
+  "code": 11740,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3496",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeEncounterSteps(lcf::rpg::EventCommand const& com) { // code 11740 int steps = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TileSubstitution",
+  "code": 11750,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:3504",
+  "stmts": [
+   "bool Game_Interpreter::CommandTileSubstitution(lcf::rpg::EventCommand const& com) { // code 11750 bool upper = com.parameters[0] != 0;",
+   "int old_id = com.parameters[1];",
+   "int new_id = com.parameters[2];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TeleportTargets",
+  "code": 11810,
+  "min": 6,
+  "max": 5,
+  "where": "game_interpreter.cpp:3520",
+  "stmts": [
+   "bool Game_Interpreter::CommandTeleportTargets(lcf::rpg::EventCommand const& com) { // code 11810 int map_id = com.parameters[1];",
+   "if (com.parameters[0] != 0) {",
+   "int x = com.parameters[2];",
+   "int y = com.parameters[3];",
+   "bool switch_on = static_cast<bool>(com.parameters[4]);",
+   "int switch_id = com.parameters[5];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeTeleportAccess",
+  "code": 11820,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3536",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeTeleportAccess(lcf::rpg::EventCommand const& com) { // code 11820 Main_Data::game_system->SetAllowTeleport(com.parameters[0] != 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EscapeTarget",
+  "code": 11830,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter.cpp:3541",
+  "stmts": [
+   "bool Game_Interpreter::CommandEscapeTarget(lcf::rpg::EventCommand const& com) { // code 11830 int map_id = com.parameters[0];",
+   "int x = com.parameters[1];",
+   "int y = com.parameters[2];",
+   "bool switch_on = static_cast<bool>(com.parameters[3]);",
+   "int switch_id = com.parameters[4];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeEscapeAccess",
+  "code": 11840,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3551",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeEscapeAccess(lcf::rpg::EventCommand const& com) { // code 11840 Main_Data::game_system->SetAllowEscape(com.parameters[0] != 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "OpenSaveMenu",
+  "code": 11910,
+  "min": 0,
+  "max": 4,
+  "where": "game_interpreter_map.cpp:771",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandOpenSaveMenu(lcf::rpg::EventCommand const& com) { // code 11910 if (Game_Message::IsMessageActive()) {",
+   "current_system_function = com.parameters[0];",
+   "// Handle save menu (default behavior)",
+   "// Command \"Call System Functions\"",
+   "case 1: // Load menu return CmdSetup<&Game_Interpreter_Map::CommandOpenLoadMenu, 100>(com);",
+   "case 2: // Game menu return CmdSetup<&Game_Interpreter_Map::CommandOpenMainMenu, 100>(com);",
+   "case 3: // Toggle fullscreen // TODO Implement fullscreen mode once maniacs supports it",
+   "// const int fullscreen_mode = com.parameters[1]; // Broken in Maniac.",
+   "case 4: // Settings menu return CmdSetup<&Game_Interpreter_Map::CommandOpenVideoOptions, 100>(com);",
+   "case 5: // Debug menu // const int pause_while_debugging = com.parameters[1]; // unused in our ingame debug screen.",
+   "case 6: // License information menu // TODO Implement license information menu",
+   "case 7: // Reset game return CmdSetup<&Game_Interpreter_Map::CommandReturnToTitleScreen, 100>(com);",
+   "const int actor_index = ValueOrVariable(com.parameters[1], com.parameters[2]);",
+   "const bool is_db_actor = ValueOrVariable(com.parameters[3], com.parameters[4]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeSaveAccess",
+  "code": 11930,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3556",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeSaveAccess(lcf::rpg::EventCommand const& com) { // code 11930 Main_Data::game_system->SetAllowSave(com.parameters[0] != 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "OpenMainMenu",
+  "code": 11950,
+  "min": 100,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:832",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandOpenMainMenu(lcf::rpg::EventCommand const&) { // code 11950 if (Game_Message::IsMessageActive()) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeMainMenuAccess",
+  "code": 11960,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3561",
+  "stmts": [
+   "bool Game_Interpreter::CommandChangeMainMenuAccess(lcf::rpg::EventCommand const& com) { // code 11960 Main_Data::game_system->SetAllowMenu(com.parameters[0] != 0);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ConditionalBranch",
+  "code": 12010,
+  "min": 6,
+  "max": 4,
+  "where": "game_interpreter.cpp:3566",
+  "stmts": [
+   "bool Game_Interpreter::CommandConditionalBranch(lcf::rpg::EventCommand const& com) { // Code 12010 const auto& frame = GetFrame();",
+   "switch (com.parameters[0]) {",
+   "case 0: // Switch",
+   "result = Main_Data::game_switches->Get(com.parameters[1]) == (com.parameters[2] == 0);",
+   "case 1: // Variable",
+   "value1 = Main_Data::game_variables->Get(com.parameters[1]);",
+   "value2 = ValueOrVariable(com.parameters[2], com.parameters[3]);",
+   "result = CheckOperator(value1, value2, com.parameters[4]);",
+   "value2 = com.parameters[1];",
+   "switch (com.parameters[2]) {",
+   "case 3: // Gold",
+   "if (com.parameters[2] == 0) {",
+   "// Greater than or equal",
+   "result = (Main_Data::game_party->GetGold() >= com.parameters[1]);",
+   "// Less than or equal",
+   "result = (Main_Data::game_party->GetGold() <= com.parameters[1]);",
+   "// Item",
+   "int item_id = com.parameters[1];",
+   "item_id = ValueOrVariable(com.parameters[3], item_id);",
+   "// Having",
+   "// Not having",
+   "case 5: // Hero",
+   "actor_id = com.parameters[1];",
+   "actor_id = ValueOrVariable(com.parameters[4], actor_id);",
+   "// Use Else Branch",
+   "case 0: // Is actor in party",
+   "case 1: // Name",
+   "case 2: // Higher or equal level",
+   "result = (actor->GetLevel() >= com.parameters[3]);",
+   "case 3: // Higher or equal HP",
+   "result = (actor->GetHp() >= com.parameters[3]);",
+   "case 4: // Is skill learned",
+   "result = (actor->IsSkillLearned(com.parameters[3]));",
+   "case 5: // Equipped object",
+   "result = ( (actor->GetShieldId() == com.parameters[3]) || (actor->GetArmorId() == com.parameters[3]) || (actor->GetHelmetId() == com.parameters[3]) || (actor->GetAccessoryId() == com.parameters[3]) || (actor->GetWeaponId() == com.parameters[3]) );",
+   "case 6: // Has state",
+   "result = (actor->HasState(com.parameters[3]));",
+   "// Orientation of char",
+   "int chara_id = com.parameters[1];",
+   "chara_id = ValueOrVariable(com.parameters[3], chara_id);",
+   "if (Player::IsPatchManiac() && com.parameters[4] == 1) {",
+   "// Existance check",
+   "result = character->GetFacing() == com.parameters[2];",
+   "// Vehicle in use",
+   "Game_Vehicle::Type vehicle_id = (Game_Vehicle::Type) (com.parameters[1] + 1);",
+   "case 8: // Key decision initiated this event",
+   "case 9: // BGM looped at least once",
+   "case 11: // RPG Maker 2003 v1.11 features",
+   "switch (com.parameters[1]) {",
+   "case 0: // Any savestate available",
+   "case 1: // Is Test Play mode?",
+   "case 2: // Is ATB wait on?",
+   "case 3: // Is Fullscreen active?",
+   "case 12: // Maniac: Other",
+   "case 1: // Joypad is active (We always read from Controller so simply report 'true')",
+   "case 2: // FIXME: Window has focus. Needs function exposed in DisplayUi",
+   "// Assuming 'true' as Player usually suspends when loosing focus",
+   "case 3: // File Output available",
+   "// We return here whether the save directory is usable",
+   "// Maniacs has a rate limit for too many write operations and this condition",
+   "// is used to check if the rate limit is reached",
+   "default: Output::Warning(\"ConditionalBranch Maniac: Unknown Op {}\", com.parameters[1]);",
+   "case 13: // Maniac: Switch through Variable",
+   "result = Main_Data::game_switches->Get(Main_Data::game_variables->Get(com.parameters[1])) == (com.parameters[2] == 0);",
+   "case 14: // Maniac: Variable indirect",
+   "value1 = Main_Data::game_variables->GetIndirect(com.parameters[1]);",
+   "case 15: // Maniac: String comparison",
+   "(com.parameters[1] ) & 15, //str_l mode: 0 = direct, 1 = indirect (com.parameters[1] >> 4) & 15, //str_r mode: 0 = literal, 1 = direct, 2 = indirect };",
+   "int op = com.parameters[4] & 3;",
+   "int ignoreCase = com.parameters[4] >> 8 & 1;",
+   "std::string_view str_l = Main_Data::game_strings->GetWithMode(str_param, modes[0]+1, com.parameters[2], *Main_Data::game_variables);",
+   "std::string_view str_r = Main_Data::game_strings->GetWithMode(str_param, modes[1], com.parameters[3], *Main_Data::game_variables);",
+   "case 16: // Maniac: Expression",
+   "default: Output::Warning(\"ConditionalBranch: Branch {} unsupported\", com.parameters[0]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "JumpToLabel",
+  "code": 12120,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:3853",
+  "stmts": [
+   "bool Game_Interpreter::CommandJumpToLabel(lcf::rpg::EventCommand const& com) { // code 12120 auto& frame = GetFrame();",
+   "int label_id = com.parameters[0];",
+   "if (next_cmd.parameters.empty() || next_cmd.parameters[0] != label_id) continue;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Loop",
+  "code": 12210,
+  "min": 0,
+  "max": 4,
+  "where": "game_interpreter.cpp:3874",
+  "stmts": [
+   "bool Game_Interpreter::CommandLoop(lcf::rpg::EventCommand const& com) { // code 12210 if (!Player::IsPatchManiac() || com.parameters.size() < 5 || com.parameters[0] == 0) {",
+   "// Infinite loop",
+   "int type = com.parameters[0];",
+   "int begin_arg = ValueOrVariableBitfield(com.parameters[1], 0, com.parameters[2]);",
+   "int end_arg = ValueOrVariableBitfield(com.parameters[1], 1, com.parameters[3]);",
+   "int op = com.parameters[1] >> 8;",
+   "case 1: // X times end_loop_val = begin_arg - 1;",
+   "case 2: // Count up case 3: // Count down begin_loop_val = begin_arg;",
+   "case 4: // While case 5: // Do While break;",
+   "if (type == 4) { // While check_beg = ValueOrVariableBitfield(com.parameters[1], 0, com.parameters[2]);",
+   "check_end = ValueOrVariableBitfield(com.parameters[1], 1, com.parameters[3]);",
+   "// Do While (5) always runs the loop at least once",
+   "int loop_count_var = com.parameters[4];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "BreakLoop",
+  "code": 12220,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:3936",
+  "stmts": [
+   "bool Game_Interpreter::CommandBreakLoop(lcf::rpg::EventCommand const& /* com */) { // code 12220 auto& frame = GetFrame();",
+   "// BreakLoop will jump to the end of the event if there is no loop.",
+   "// This emulates an RPG_RT bug where break loop ignores scopes and",
+   "// unconditionally jumps to the next EndLoop command."
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndEventProcessing",
+  "code": 12310,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:2108",
+  "stmts": [
+   "bool Game_Interpreter::CommandEndEventProcessing(lcf::rpg::EventCommand const& /* com */) { // code 12310 EndEventProcessing();"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EraseEvent",
+  "code": 12320,
+  "min": 0,
+  "max": 2,
+  "where": "game_interpreter.cpp:4043",
+  "stmts": [
+   "bool Game_Interpreter::CommandEraseEvent(lcf::rpg::EventCommand const& com) { // code 12320 int event_id = 0; // default rm values bool is_active = 0; // In Vanilla RM event is always itself and it always becomes inactive if (Player::IsPatchManiac() && com.parameters.size() >= 3) {",
+   "event_id = ValueOrVariableBitfield(com.parameters[0], 1, com.parameters[2]);",
+   "is_active = com.parameters[1];",
+   "// When a common event and not RPG2k3E engine ignore the call, otherwise",
+   "// operate on last map_event",
+   "// Parallel map events shall stop immediately",
+   "// When the event was called indirectly from a parallel process",
+   "// event execution continues after a yield.",
+   "// Increment the index for this special case."
+  ],
+  "string": []
+ },
+ {
+  "fn": "CallEvent",
+  "code": 12330,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter.cpp:4081",
+  "stmts": [
+   "bool Game_Interpreter::CommandCallEvent(lcf::rpg::EventCommand const& com) { // code 12330 int evt_id;",
+   "switch (com.parameters[0]) {",
+   "case 0: case 3: case 4: { // Common Event if (com.parameters[0] == 0) {",
+   "evt_id = com.parameters[1];",
+   "} else if (com.parameters[0] == 3 && Player::IsPatchManiac()) {",
+   "evt_id = Main_Data::game_variables->Get(com.parameters[1]);",
+   "} else if (com.parameters[0] == 4 && Player::IsPatchManiac()) {",
+   "evt_id = Main_Data::game_variables->GetIndirect(com.parameters[1]);",
+   "case 1: // Map Event evt_id = com.parameters[1];",
+   "event_page = com.parameters[2];",
+   "case 2: // Indirect evt_id = Main_Data::game_variables->Get(com.parameters[1]);",
+   "event_page = Main_Data::game_variables->Get(com.parameters[2]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Comment",
+  "code": 12410,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:2162",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "GameOver",
+  "code": 12420,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:2181",
+  "stmts": [
+   "bool Game_Interpreter::CommandGameOver(lcf::rpg::EventCommand const& /* com */) { // code 12420 auto& index = GetFrame().current_command;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ReturnToTitleScreen",
+  "code": 12510,
+  "min": 100,
+  "max": -1,
+  "where": "game_interpreter.cpp:4138",
+  "stmts": [
+   "bool Game_Interpreter::CommandReturnToTitleScreen(lcf::rpg::EventCommand const& /* com */) { // code 12510 if (Game_Message::IsMessageActive()) {"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeMonsterHP",
+  "code": 13110,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter_battle.cpp:359",
+  "stmts": [
+   "auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[0]);",
+   "Output::Warning(\"ChangeMonsterHP: Invalid enemy ID {}\", com.parameters[0]);",
+   "bool lose = com.parameters[1] > 0;",
+   "bool lethal = com.parameters[4] > 0;",
+   "switch (com.parameters[2]) {",
+   "case 0: change = com.parameters[3];",
+   "case 1: change = Main_Data::game_variables->Get(com.parameters[3]);",
+   "case 2: change = com.parameters[3] * hp / 100;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeMonsterMP",
+  "code": 13120,
+  "min": 4,
+  "max": 3,
+  "where": "game_interpreter_battle.cpp:405",
+  "stmts": [
+   "auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[0]);",
+   "Output::Warning(\"ChangeMonsterMP: Invalid enemy ID {}\", com.parameters[0]);",
+   "bool lose = com.parameters[1] > 0;",
+   "switch (com.parameters[2]) {",
+   "case 0: change = com.parameters[3];",
+   "case 1: change = Main_Data::game_variables->Get(com.parameters[3]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeMonsterCondition",
+  "code": 13130,
+  "min": 3,
+  "max": 2,
+  "where": "game_interpreter_battle.cpp:435",
+  "stmts": [
+   "auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[0]);",
+   "Output::Warning(\"ChangeMonsterCondition: Invalid enemy ID {}\", com.parameters[0]);",
+   "bool remove = com.parameters[1] > 0;",
+   "int state_id = com.parameters[2];",
+   "// RPG_RT BUG: Monster dissapears immediately and doesn't animate death"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowHiddenMonster",
+  "code": 13150,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter_battle.cpp:453",
+  "stmts": [
+   "auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[0]);",
+   "Output::Warning(\"ShowHiddenMonster: Invalid enemy ID {}\", com.parameters[0]);"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ChangeBattleBG",
+  "code": 13210,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_battle.cpp:464",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ConditionalBranchBattle",
+  "code": 13310,
+  "min": 5,
+  "max": 4,
+  "where": "game_interpreter_battle.cpp:529",
+  "stmts": [
+   "switch (com.parameters[0]) {",
+   "case 0: // Switch",
+   "result = Main_Data::game_switches->Get(com.parameters[1]) == (com.parameters[2] == 0);",
+   "case 1: // Variable",
+   "value1 = Main_Data::game_variables->Get(com.parameters[1]);",
+   "if (com.parameters[2] == 0) {",
+   "value2 = com.parameters[3];",
+   "value2 = Main_Data::game_variables->Get(com.parameters[3]);",
+   "switch (com.parameters[4]) {",
+   "case 0: // Equal to",
+   "case 1: // Greater than or equal",
+   "case 2: // Less than or equal",
+   "case 3: // Greater than",
+   "case 4: // Less than",
+   "case 5: // Different",
+   "// Hero can act",
+   "const auto* actor = Main_Data::game_actors->GetActor(com.parameters[1]);",
+   "Output::Warning(\"ConditionalBranchBattle: Invalid actor ID {}\", com.parameters[1]);",
+   "// Monster can act",
+   "const auto* enemy = Main_Data::game_enemyparty->GetEnemy(com.parameters[1]);",
+   "Output::Warning(\"ConditionalBranchBattle: Invalid enemy ID {}\", com.parameters[1]);",
+   "case 4: // Monster is the current target",
+   "result = (targets_single_enemy && target_enemy_index == com.parameters[1]);",
+   "// Hero uses the ... command",
+   "if (Player::IsRPG2k3Commands() && current_actor_id == com.parameters[1]) {",
+   "result = actor->GetLastBattleAction() == com.parameters[2];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "TerminateBattle",
+  "code": 13410,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_battle.cpp:523",
+  "stmts": [],
+  "string": []
+ },
+ {
+  "fn": "ShowChoiceOption",
+  "code": 20140,
+  "min": 1,
+  "max": 0,
+  "where": "game_interpreter.cpp:1056",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowChoiceOption(lcf::rpg::EventCommand const& com) { //code 20140 const auto opt_sub_idx = com.parameters[0];"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ShowChoiceEnd",
+  "code": 20141,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:1061",
+  "stmts": [
+   "bool Game_Interpreter::CommandShowChoiceEnd(lcf::rpg::EventCommand const& /* com */) { //code 20141 return true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "VictoryHandler",
+  "code": 20710,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:367",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandVictoryHandler(lcf::rpg::EventCommand const& com) { // code 20710 return CommandOptionGeneric(com, eOptionEnemyEncounterVictory, {Cmd::EscapeHandler, Cmd::DefeatHandler, Cmd::EndBattle});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EscapeHandler",
+  "code": 20711,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:371",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEscapeHandler(lcf::rpg::EventCommand const& com) { // code 20711 return CommandOptionGeneric(com, eOptionEnemyEncounterEscape, {Cmd::DefeatHandler, Cmd::EndBattle});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "DefeatHandler",
+  "code": 20712,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:375",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandDefeatHandler(lcf::rpg::EventCommand const& com) { // code 20712 return CommandOptionGeneric(com, eOptionEnemyEncounterDefeat, {Cmd::EndBattle});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndBattle",
+  "code": 20713,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:379",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEndBattle(lcf::rpg::EventCommand const& /* com */) { // code 20713 return true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Transaction",
+  "code": 20720,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:437",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandTransaction(lcf::rpg::EventCommand const& com) { // code 20720 return CommandOptionGeneric(com, eOptionShopTransaction, {Cmd::NoTransaction, Cmd::EndShop});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "NoTransaction",
+  "code": 20721,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:441",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandNoTransaction(lcf::rpg::EventCommand const& com) { // code 20721 return CommandOptionGeneric(com, eOptionShopNoTransaction, {Cmd::EndShop});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndShop",
+  "code": 20722,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:445",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEndShop(lcf::rpg::EventCommand const& /* com */) { // code 20722 return true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "Stay",
+  "code": 20730,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:550",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandStay(lcf::rpg::EventCommand const& com) { // code 20730 return CommandOptionGeneric(com, eOptionInnStay, {Cmd::NoStay, Cmd::EndInn});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "NoStay",
+  "code": 20731,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:554",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandNoStay(lcf::rpg::EventCommand const& com) { // code 20731 return CommandOptionGeneric(com, eOptionInnNoStay, {Cmd::EndInn});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndInn",
+  "code": 20732,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_map.cpp:558",
+  "stmts": [
+   "bool Game_Interpreter_Map::CommandEndInn(lcf::rpg::EventCommand const& /* com */) { // code 20732 return true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "ElseBranch",
+  "code": 22010,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:3845",
+  "stmts": [
+   "bool Game_Interpreter::CommandElseBranch(lcf::rpg::EventCommand const& com) { //code 22010 return CommandOptionGeneric(com, eOptionBranchElse, {Cmd::EndBranch});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndBranch",
+  "code": 22011,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter.cpp:3849",
+  "stmts": [
+   "bool Game_Interpreter::CommandEndBranch(lcf::rpg::EventCommand const& /* com */) { //code 22011 return true;"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndLoop",
+  "code": 22210,
+  "min": 0,
+  "max": 4,
+  "where": "game_interpreter.cpp:3963",
+  "stmts": [
+   "bool Game_Interpreter::CommandEndLoop(lcf::rpg::EventCommand const& com) { // code 22210 auto& frame = GetFrame();",
+   "if (Player::IsPatchManiac() && com.parameters.size() >= 5 && com.parameters[0] != 0) {",
+   "int type = com.parameters[0];",
+   "case 1: // X times case 2: // Count up case 4: // While case 5: // Do While ++cur_loop_val;",
+   "case 3: // Count down --cur_loop_val;",
+   "// While (4) and Do While (5) fetch variables each loop",
+   "// For the others it is constant",
+   "check_cur = ValueOrVariableBitfield(com.parameters[1], 0, com.parameters[2]);",
+   "check_end = ValueOrVariableBitfield(com.parameters[1], 1, com.parameters[3]);",
+   "int op = com.parameters[1] >> 8;",
+   "// End loop",
+   "int loop_count_var = com.parameters[4];",
+   "// Restart the loop",
+   "// Jump past the Cmd::Loop to the first command."
+  ],
+  "string": []
+ },
+ {
+  "fn": "ElseBranchBattle",
+  "code": 23310,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_battle.cpp:623",
+  "stmts": [
+   "bool Game_Interpreter_Battle::CommandElseBranchBattle(lcf::rpg::EventCommand const& com) { //code 23310 return CommandOptionGeneric(com, eOptionBranchBattleElse, {Cmd::EndBranch_B});"
+  ],
+  "string": []
+ },
+ {
+  "fn": "EndBranchBattle",
+  "code": 23311,
+  "min": 0,
+  "max": -1,
+  "where": "game_interpreter_battle.cpp:627",
+  "stmts": [
+   "bool Game_Interpreter_Battle::CommandEndBranchBattle(lcf::rpg::EventCommand const& /* com */) { //code 23311 return true;"
+  ],
+  "string": []
+ }
+]

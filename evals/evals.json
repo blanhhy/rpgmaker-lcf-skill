@@ -1,0 +1,71 @@
+{
+  "skill_name": "rpgmaker-lcf",
+  "_doc": "prompt 里的 {sandbox} 由运行脚本替换成该配置专属的工程副本，避免多个 run 互相写坏同一个工程。game 字段指向 tests/games 下的语料工程；没有 game 的 eval 是只读任务，prompt 直接写工程路径，由运行者用 LCF_EVAL_GAME 或手工替换。",
+  "evals": [
+    {
+      "id": 0,
+      "name": "db-qa",
+      "game": "天使与恶魔的游戏",
+      "prompt": "{sandbox} 这个游戏讲的是什么？主角是谁，队伍里有哪些人？另外帮我列一下这个游戏里所有的道具和技能，说一下各自的作用。",
+      "expected_output": "回答游戏的标题/引擎版本；列出角色（id、名字、称号、初始等级）；列出道具与技能及其效果。数字必须与工程实际数据一致。",
+      "assertions": [
+        "答案里的角色名与 ldb.actors 的 name 一致",
+        "引擎版本判断为 2k3",
+        "列出的道具名与 ldb.items 的 name 一致"
+      ],
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "assets-and-relation",
+      "game": "白月光",
+      "prompt": "{sandbox} 这个工程的素材使用情况怎么样（用了多少、有没有缺失的）？",
+      "expected_output": "给出各素材分类的 文件数/引用数/缺失数",
+      "assertions": [
+        "报告包含缺失素材数量",
+        "报告区分类别（CharSet / FaceSet / ChipSet 等）"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "translate-dialogue",
+      "game": "荔枝只是在吃石榴",
+      "prompt": "把 {sandbox} 这个工程里公共事件 3「main_dialog」的所有台词翻译成日语并写回工程。翻译要自然、口语化，保留原有的控制码与演出节奏。",
+      "expected_output": "公共事件 3 的台词被改成日语；控制码（\\c[N]、\\n[N]、\\! 等）保持原样；工程仍可被工具正常读出。",
+      "assertions": [
+        "写回后 check 无 error",
+        "台词里的 \\c[ 与 \\n[ 控制码数量不变",
+        "公共事件 3 的 eventCommands 数量不变"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "make-mini-ksg",
+      "game": "Project2_2026_9_1",
+      "prompt": "用 {sandbox} 这个工程，在地图 1 上做一个短小的小品：黑屏淡入、一段 BGM、一张脸图配三句话（其中一句要有名字高亮和停顿），然后画面淡出结束。做完告诉我怎么在游戏里触发它。",
+      "expected_output": "地图 1 上新增（或改写）一个事件，包含淡入、BGM、脸图、三句带控制码的台词、淡出；说明触发条件；工程可正常读出。",
+      "assertions": [
+        "地图 1 出现新事件或事件页指令数增加",
+        "指令里包含 11030（画面色调）与 11510（BGM）",
+        "至少 3 条 10110 显示文章",
+        "check 无 error"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "save-and-map",
+      "game": "【示例】读档观测",
+      "prompt": "{sandbox} 这个工程的 1 号存档，帮我把变量 1 设成 5，并把开关 1 打开；然后描述一下地图 1 是什么样子（地形、通路、有哪些事件）。",
+      "expected_output": "存档变量/开关被正确写入并能读回；地图 1 的描述包含尺寸、图块组、通路情况与事件列表（id/名字/坐标/触发方式）。",
+      "assertions": [
+        "lsd 的 variables[0] 读回为 5",
+        "lsd 的 switches[0] 读回为 true",
+        "地图描述包含地图尺寸"
+      ],
+      "files": []
+    }
+  ]
+}

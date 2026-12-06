@@ -1,0 +1,27 @@
+{
+  "name": "rpgmaker-lcf-skill",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "RPG Maker 2000/2003 LCF 工程读写 Skill（中文）",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:cli && npm run test:corpus",
+    "test:unit": "node tests/unit/test-encoding.mjs && node tests/unit/test-script.mjs && node tests/unit/test-cmd.mjs && node tests/unit/test-selfcontained.mjs",
+    "test:cli": "node tests/cli/test-apply.mjs && node tests/cli/test-path.mjs && node tests/cli/test-query.mjs && node tests/cli/test-assets.mjs",
+    "test:corpus": "node tests/corpus/test-events.mjs && node tests/corpus/test-move.mjs",
+    "check:docs": "node dev/check/check_xref.mjs",
+    "build:deps": "esbuild skills/rpgmaker-lcf/tools/vendor/deps-entry.mjs --bundle --platform=node --format=esm --target=node20 --minify --legal-comments=inline --banner:js=\"import{createRequire as __createRequire}from'node:module';const require=__createRequire(import.meta.url);\" --outfile=skills/rpgmaker-lcf/tools/vendor/deps.mjs",
+    "build:commands": "node dev/build/build_commands.mjs",
+    "build:schema": "python dev/build/build_schema.py && node dev/build/build_db_schema.mjs"
+  },
+  "devDependencies": {
+    "chardet": "2.2.0",
+    "esbuild": "^0.28.2",
+    "iconv-lite": "0.7.3",
+    "rpgrt": "0.2.0"
+  }
+}

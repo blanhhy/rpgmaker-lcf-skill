@@ -1,0 +1,658 @@
+[
+ {
+  "name": "END",
+  "code": 10
+ },
+ {
+  "name": "CallCommonEvent",
+  "code": 1005
+ },
+ {
+  "name": "ForceFlee",
+  "code": 1006
+ },
+ {
+  "name": "EnableCombo",
+  "code": 1007
+ },
+ {
+  "name": "ChangeClass",
+  "code": 1008
+ },
+ {
+  "name": "ChangeBattleCommands",
+  "code": 1009
+ },
+ {
+  "name": "EasyRpg_TriggerEventAt",
+  "code": 2002
+ },
+ {
+  "name": "EasyRpg_Pathfinder",
+  "code": 2003
+ },
+ {
+  "name": "EasyRpg_CallMovementAction",
+  "code": 2050
+ },
+ {
+  "name": "EasyRpg_WaitForSingleMovement",
+  "code": 2051
+ },
+ {
+  "name": "EasyRpg_AnimateVariable",
+  "code": 2052
+ },
+ {
+  "name": "EasyRpg_SetInterpreterFlag",
+  "code": 2053
+ },
+ {
+  "name": "EasyRpg_ProcessJson",
+  "code": 2055
+ },
+ {
+  "name": "EasyRpg_CloneMapEvent",
+  "code": 2056
+ },
+ {
+  "name": "EasyRpg_DestroyMapEvent",
+  "code": 2057
+ },
+ {
+  "name": "EasyRpg_StringPictureMenu",
+  "code": 2058
+ },
+ {
+  "name": "Maniac_GetSaveInfo",
+  "code": 3001
+ },
+ {
+  "name": "Maniac_Save",
+  "code": 3002
+ },
+ {
+  "name": "Maniac_Load",
+  "code": 3003
+ },
+ {
+  "name": "Maniac_EndLoadProcess",
+  "code": 3004
+ },
+ {
+  "name": "Maniac_GetMousePosition",
+  "code": 3005
+ },
+ {
+  "name": "Maniac_SetMousePosition",
+  "code": 3006
+ },
+ {
+  "name": "Maniac_ShowStringPicture",
+  "code": 3007
+ },
+ {
+  "name": "Maniac_GetPictureInfo",
+  "code": 3008
+ },
+ {
+  "name": "Maniac_ControlBattle",
+  "code": 3009
+ },
+ {
+  "name": "Maniac_ControlAtbGauge",
+  "code": 3010
+ },
+ {
+  "name": "Maniac_ChangeBattleCommandEx",
+  "code": 3011
+ },
+ {
+  "name": "Maniac_GetBattleInfo",
+  "code": 3012
+ },
+ {
+  "name": "Maniac_ControlVarArray",
+  "code": 3013
+ },
+ {
+  "name": "Maniac_KeyInputProcEx",
+  "code": 3014
+ },
+ {
+  "name": "Maniac_RewriteMap",
+  "code": 3015
+ },
+ {
+  "name": "Maniac_ControlGlobalSave",
+  "code": 3016
+ },
+ {
+  "name": "Maniac_ChangePictureId",
+  "code": 3017
+ },
+ {
+  "name": "Maniac_SetGameOption",
+  "code": 3018
+ },
+ {
+  "name": "Maniac_CallCommand",
+  "code": 3019
+ },
+ {
+  "name": "Maniac_ControlStrings",
+  "code": 3020
+ },
+ {
+  "name": "Maniac_GetGameInfo",
+  "code": 3021
+ },
+ {
+  "name": "Maniac_EditPicture",
+  "code": 3025
+ },
+ {
+  "name": "Maniac_WritePicture",
+  "code": 3026
+ },
+ {
+  "name": "Maniac_AddMoveRoute",
+  "code": 3027
+ },
+ {
+  "name": "Maniac_EditTile",
+  "code": 3028
+ },
+ {
+  "name": "Maniac_ControlTextProcessing",
+  "code": 3029
+ },
+ {
+  "name": "OpenLoadMenu",
+  "code": 5001
+ },
+ {
+  "name": "ExitGame",
+  "code": 5002
+ },
+ {
+  "name": "ToggleAtbMode",
+  "code": 5003
+ },
+ {
+  "name": "ToggleFullscreen",
+  "code": 5004
+ },
+ {
+  "name": "OpenVideoOptions",
+  "code": 5005
+ },
+ {
+  "name": "ShowMessage",
+  "code": 10110
+ },
+ {
+  "name": "MessageOptions",
+  "code": 10120
+ },
+ {
+  "name": "ChangeFaceGraphic",
+  "code": 10130
+ },
+ {
+  "name": "ShowChoice",
+  "code": 10140
+ },
+ {
+  "name": "InputNumber",
+  "code": 10150
+ },
+ {
+  "name": "ControlSwitches",
+  "code": 10210
+ },
+ {
+  "name": "ControlVars",
+  "code": 10220
+ },
+ {
+  "name": "TimerOperation",
+  "code": 10230
+ },
+ {
+  "name": "ChangeGold",
+  "code": 10310
+ },
+ {
+  "name": "ChangeItems",
+  "code": 10320
+ },
+ {
+  "name": "ChangePartyMembers",
+  "code": 10330
+ },
+ {
+  "name": "ChangeExp",
+  "code": 10410
+ },
+ {
+  "name": "ChangeLevel",
+  "code": 10420
+ },
+ {
+  "name": "ChangeParameters",
+  "code": 10430
+ },
+ {
+  "name": "ChangeSkills",
+  "code": 10440
+ },
+ {
+  "name": "ChangeEquipment",
+  "code": 10450
+ },
+ {
+  "name": "ChangeHP",
+  "code": 10460
+ },
+ {
+  "name": "ChangeSP",
+  "code": 10470
+ },
+ {
+  "name": "ChangeCondition",
+  "code": 10480
+ },
+ {
+  "name": "FullHeal",
+  "code": 10490
+ },
+ {
+  "name": "SimulatedAttack",
+  "code": 10500
+ },
+ {
+  "name": "ChangeHeroName",
+  "code": 10610
+ },
+ {
+  "name": "ChangeHeroTitle",
+  "code": 10620
+ },
+ {
+  "name": "ChangeSpriteAssociation",
+  "code": 10630
+ },
+ {
+  "name": "ChangeActorFace",
+  "code": 10640
+ },
+ {
+  "name": "ChangeVehicleGraphic",
+  "code": 10650
+ },
+ {
+  "name": "ChangeSystemBGM",
+  "code": 10660
+ },
+ {
+  "name": "ChangeSystemSFX",
+  "code": 10670
+ },
+ {
+  "name": "ChangeSystemGraphics",
+  "code": 10680
+ },
+ {
+  "name": "ChangeScreenTransitions",
+  "code": 10690
+ },
+ {
+  "name": "EnemyEncounter",
+  "code": 10710
+ },
+ {
+  "name": "OpenShop",
+  "code": 10720
+ },
+ {
+  "name": "ShowInn",
+  "code": 10730
+ },
+ {
+  "name": "EnterHeroName",
+  "code": 10740
+ },
+ {
+  "name": "Teleport",
+  "code": 10810
+ },
+ {
+  "name": "MemorizeLocation",
+  "code": 10820
+ },
+ {
+  "name": "RecallToLocation",
+  "code": 10830
+ },
+ {
+  "name": "EnterExitVehicle",
+  "code": 10840
+ },
+ {
+  "name": "SetVehicleLocation",
+  "code": 10850
+ },
+ {
+  "name": "ChangeEventLocation",
+  "code": 10860
+ },
+ {
+  "name": "TradeEventLocations",
+  "code": 10870
+ },
+ {
+  "name": "StoreTerrainID",
+  "code": 10910
+ },
+ {
+  "name": "StoreEventID",
+  "code": 10920
+ },
+ {
+  "name": "EraseScreen",
+  "code": 11010
+ },
+ {
+  "name": "ShowScreen",
+  "code": 11020
+ },
+ {
+  "name": "TintScreen",
+  "code": 11030
+ },
+ {
+  "name": "FlashScreen",
+  "code": 11040
+ },
+ {
+  "name": "ShakeScreen",
+  "code": 11050
+ },
+ {
+  "name": "PanScreen",
+  "code": 11060
+ },
+ {
+  "name": "WeatherEffects",
+  "code": 11070
+ },
+ {
+  "name": "ShowPicture",
+  "code": 11110
+ },
+ {
+  "name": "MovePicture",
+  "code": 11120
+ },
+ {
+  "name": "ErasePicture",
+  "code": 11130
+ },
+ {
+  "name": "ShowBattleAnimation",
+  "code": 11210
+ },
+ {
+  "name": "PlayerVisibility",
+  "code": 11310
+ },
+ {
+  "name": "FlashSprite",
+  "code": 11320
+ },
+ {
+  "name": "MoveEvent",
+  "code": 11330
+ },
+ {
+  "name": "ProceedWithMovement",
+  "code": 11340
+ },
+ {
+  "name": "HaltAllMovement",
+  "code": 11350
+ },
+ {
+  "name": "Wait",
+  "code": 11410
+ },
+ {
+  "name": "PlayBGM",
+  "code": 11510
+ },
+ {
+  "name": "FadeOutBGM",
+  "code": 11520
+ },
+ {
+  "name": "MemorizeBGM",
+  "code": 11530
+ },
+ {
+  "name": "PlayMemorizedBGM",
+  "code": 11540
+ },
+ {
+  "name": "PlaySound",
+  "code": 11550
+ },
+ {
+  "name": "PlayMovie",
+  "code": 11560
+ },
+ {
+  "name": "KeyInputProc",
+  "code": 11610
+ },
+ {
+  "name": "ChangeMapTileset",
+  "code": 11710
+ },
+ {
+  "name": "ChangePBG",
+  "code": 11720
+ },
+ {
+  "name": "ChangeEncounterSteps",
+  "code": 11740
+ },
+ {
+  "name": "TileSubstitution",
+  "code": 11750
+ },
+ {
+  "name": "TeleportTargets",
+  "code": 11810
+ },
+ {
+  "name": "ChangeTeleportAccess",
+  "code": 11820
+ },
+ {
+  "name": "EscapeTarget",
+  "code": 11830
+ },
+ {
+  "name": "ChangeEscapeAccess",
+  "code": 11840
+ },
+ {
+  "name": "OpenSaveMenu",
+  "code": 11910
+ },
+ {
+  "name": "ChangeSaveAccess",
+  "code": 11930
+ },
+ {
+  "name": "OpenMainMenu",
+  "code": 11950
+ },
+ {
+  "name": "ChangeMainMenuAccess",
+  "code": 11960
+ },
+ {
+  "name": "ConditionalBranch",
+  "code": 12010
+ },
+ {
+  "name": "Label",
+  "code": 12110
+ },
+ {
+  "name": "JumpToLabel",
+  "code": 12120
+ },
+ {
+  "name": "Loop",
+  "code": 12210
+ },
+ {
+  "name": "BreakLoop",
+  "code": 12220
+ },
+ {
+  "name": "EndEventProcessing",
+  "code": 12310
+ },
+ {
+  "name": "EraseEvent",
+  "code": 12320
+ },
+ {
+  "name": "CallEvent",
+  "code": 12330
+ },
+ {
+  "name": "Comment",
+  "code": 12410
+ },
+ {
+  "name": "GameOver",
+  "code": 12420
+ },
+ {
+  "name": "ReturntoTitleScreen",
+  "code": 12510
+ },
+ {
+  "name": "ChangeMonsterHP",
+  "code": 13110
+ },
+ {
+  "name": "ChangeMonsterMP",
+  "code": 13120
+ },
+ {
+  "name": "ChangeMonsterCondition",
+  "code": 13130
+ },
+ {
+  "name": "ShowHiddenMonster",
+  "code": 13150
+ },
+ {
+  "name": "ChangeBattleBG",
+  "code": 13210
+ },
+ {
+  "name": "ShowBattleAnimation_B",
+  "code": 13260
+ },
+ {
+  "name": "ConditionalBranch_B",
+  "code": 13310
+ },
+ {
+  "name": "TerminateBattle",
+  "code": 13410
+ },
+ {
+  "name": "ShowMessage_2",
+  "code": 20110
+ },
+ {
+  "name": "ShowChoiceOption",
+  "code": 20140
+ },
+ {
+  "name": "ShowChoiceEnd",
+  "code": 20141
+ },
+ {
+  "name": "VictoryHandler",
+  "code": 20710
+ },
+ {
+  "name": "EscapeHandler",
+  "code": 20711
+ },
+ {
+  "name": "DefeatHandler",
+  "code": 20712
+ },
+ {
+  "name": "EndBattle",
+  "code": 20713
+ },
+ {
+  "name": "Transaction",
+  "code": 20720
+ },
+ {
+  "name": "NoTransaction",
+  "code": 20721
+ },
+ {
+  "name": "EndShop",
+  "code": 20722
+ },
+ {
+  "name": "Stay",
+  "code": 20730
+ },
+ {
+  "name": "NoStay",
+  "code": 20731
+ },
+ {
+  "name": "EndInn",
+  "code": 20732
+ },
+ {
+  "name": "ElseBranch",
+  "code": 22010
+ },
+ {
+  "name": "EndBranch",
+  "code": 22011
+ },
+ {
+  "name": "EndLoop",
+  "code": 22210
+ },
+ {
+  "name": "Comment_2",
+  "code": 22410
+ },
+ {
+  "name": "ElseBranch_B",
+  "code": 23310
+ },
+ {
+  "name": "EndBranch_B",
+  "code": 23311
+ }
+]

@@ -1,0 +1,29 @@
+# LCF 工程数据是二进制，禁止换行符转换
+*.ldb binary
+*.lmu binary
+*.lmt binary
+*.lsd binary
+*.lcf binary
+*.png binary
+*.bmp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mid binary
+*.midi binary
+*.xyz binary
+*.avi binary
+*.exfont binary
+
+# 文本统一用 LF
+*.md text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
